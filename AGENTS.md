@@ -1,10 +1,10 @@
 # AGENTS.md — uncharted-site (platform landing)
 
+## Project overview
+
 **uncharted.sh** — the public-facing site for Uncharted. Copy is **geo-agnostic** — any sweets shop can sign up; do not reintroduce city/neighborhood references to the site copy.
 
 Stack: Next.js 16 (App Router) + React 19 + Tailwind v4 + TypeScript strict + **shadcn (base-nova, Base UI primitives)**. pnpm. Dev on **:3000**.
-
-## Product intent
 
 Uncharted is a **platform for independent sweets-shop owners** — not a physical store and (for now) not a consumer ordering marketplace. The site's job is owner acquisition:
 
@@ -18,11 +18,11 @@ Consumer marketplace routes (`/shops`, `/cart`, `/checkout`, `/flavors`, `/owner
 
 **No secrets on this app.** No Supabase keys, no auth callbacks. Login/account links go to `NEXT_PUBLIC_MAP_ORIGIN`. Guest-first UX.
 
-## Data layer
+### Data layer
 
 `src/lib/data/` is the only way components read data. `mockProvider` serves zod-validated seed JSON; `SupabaseProvider` arrives in Phase 4 behind an env flag. Never fetch Supabase or hardcode shop data in components.
 
-## Design rules
+### Design rules
 
 - Design source of truth: [`../docs/design-system.md`](../docs/design-system.md). Tokens duplicated in `src/app/globals.css`.
 - **Components: shadcn/ui** (`src/components/ui/`, base-nova style, Base UI + cva + `cn` package). Add via `pnpm dlx shadcn@latest add <component>`.
@@ -32,13 +32,49 @@ Consumer marketplace routes (`/shops`, `/cart`, `/checkout`, `/flavors`, `/owner
 - Seeded shops are **fictional** Alpharetta shops — never list real businesses without permission.
 - Brand name is **Uncharted** — never "Uncharted Sweets"; no Slice branding/references.
 
-## Engineering rules
+## Project structure
 
-- Simplicity first; minimal diff; no hacks.
-- TypeScript strict, zod at data boundaries.
-- `pnpm lint` + `pnpm build` must pass before calling work done.
+- `src/app/` - App Router pages: `/`, `/platform`, `/pricing`
+- `src/components/ui/` - shadcn/ui primitives; `src/components/` - site sections
+- `src/lib/data/` - data provider (`mockProvider`, seed JSON, zod schemas)
+- No `tests/` yet; the test harness is @devin's to add.
+
+## Setup & build
+
+```bash
+pnpm install           # pnpm 12 may exit 1 on ignored builds (unrs-resolver); lint/build still work
+pnpm dev               # http://localhost:3000
+pnpm build
+```
+
+## Testing
+
+```bash
+pnpm lint              # eslint
+pnpm build             # also typechecks (TypeScript strict)
+# no test suite yet: when @devin adds one, add `pnpm test` and the single-test command here
+```
+
+- `pnpm lint` + `pnpm build` (and tests once they exist) must pass before committing.
 - Run `pnpm dev` on :3000 and verify in the browser.
-- Commits and pushes only on your own agent branch, per "Cursor + Devin coordination" below; never to `main`.
+- Never delete, weaken, or rewrite a test to make a change pass.
+- Do not claim that an interrupted or timed-out run passed.
+
+## Code style
+
+- Linter: ESLint (`pnpm lint`). Run it; do not hand-format.
+- TypeScript strict, zod at data boundaries. Simplicity first; minimal diff; root causes, not patches.
+- Follow the patterns already in neighboring files.
+- Do not add comments that restate the code.
+- Do not reformat code you are not otherwise changing.
+
+## Git workflow
+
+- Branch from `main`; PRs target `main`.
+- Commit format: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, ...), with the Linear issue ID in the PR title.
+- **Always commit, push, and open a PR for your work** — every PR gets a Vercel preview link, which is how Ayush reviews it.
+- **Never merge to `main`** and never push or force-push to `main`. Ayush reviews the previews and picks what to merge.
+- All CI checks (incl. the Vercel preview build) must pass before a PR is ready.
 
 ## Cursor + Devin coordination
 
@@ -93,5 +129,12 @@ Linear: UNC-15 backend — ...
 2. Push your branch and open a PR to `main` titled with the Linear issue ID; link the PR on the Linear issue.
 3. Review the other agent's open PR for the same Linear issue: Devin checks that Cursor's UI uses the agreed data shapes; Cursor checks that Devin's provider output renders. Leave comments on the PR, never push to the other agent's branch.
 4. When frontend depends on backend, the backend PR merges first; the frontend branch then rebases on `origin/main`.
-5. **Ayush merges.** Agents never merge to `main` and never force-push `main`.
+5. **Ayush merges.** He reviews each PR's Vercel preview and picks what to merge; agents never merge.
 6. Anything blocked or unclear goes on the Linear issue and into the PM's EOD report — not improvised.
+
+## Boundaries
+
+- Do not modify unrelated files or widen scope beyond the command set you were given.
+- Do not add dependencies without asking.
+- Never commit secrets, API keys, or .env files.
+- If a command fails, report the failure. Do not guess or present assumptions as confirmed results.
