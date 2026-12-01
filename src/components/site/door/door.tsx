@@ -47,7 +47,7 @@ export function Door({
   name: string;
   hours: Record<string, string>;
   menu: Item[];
-  onPlaced?: () => void;
+  onPlaced: () => void;
 }) {
   const [kind, setKind] = useState<Kind>("now");
   const [placed, setPlaced] = useState<string | null>(null);
@@ -72,7 +72,7 @@ export function Door({
       kind: kindLabel,
     });
     setPlaced(saved.id);
-    onPlaced?.();
+    onPlaced();
   }
 
   if (placed) {
@@ -85,19 +85,13 @@ export function Door({
         <p className="mt-4 max-w-md text-lg font-medium text-muted-foreground">
           {name} has it. Status is preparing.
         </p>
-        {onPlaced ? (
-          <Button
-            type="button"
-            className="mt-8"
-            onClick={() => document.getElementById("demo")?.scrollIntoView({ block: "start" })}
-          >
-            See it in Orders
-          </Button>
-        ) : (
-          <Button render={<a href="/?orders=1#demo" />} className="mt-8">
-            See it in Orders
-          </Button>
-        )}
+        <Button
+          type="button"
+          className="mt-8"
+          onClick={() => document.getElementById("demo")?.scrollIntoView({ block: "start" })}
+        >
+          See it in Orders
+        </Button>
       </div>
     );
   }

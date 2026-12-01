@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState, useSyncExternalStore } from "react";
 import type { FlavorTrend } from "@/lib/data";
 
 export type DemoTab = "overview" | "orders" | "inventory" | "flavors";
@@ -14,6 +14,18 @@ type DemoContextValue = {
 
 const DemoContext = createContext<DemoContextValue | null>(null);
 
+function subscribeToInitialTab() {
+  return () => {};
+}
+
+function getInitialTab(): DemoTab {
+  return new URLSearchParams(window.location.search).get("orders") === "1" ? "orders" : "overview";
+}
+
+function getServerTab(): DemoTab {
+  return "overview";
+}
+
 export function DemoProvider({
   flavors,
   children,
@@ -21,12 +33,9 @@ export function DemoProvider({
   flavors: FlavorTrend[];
   children: React.ReactNode;
 }) {
-  const [tab, setTab] = useState<DemoTab>("overview");
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("orders") === "1") setTab("orders");
-  }, []);
+  const initialTab = useSyncExternalStore(subscribeToInitialTab, getInitialTab, getServerTab);
+  const [selectedTab, setTab] = useState<DemoTab>();
+  const tab = selectedTab ?? initialTab;
 
   const value = useMemo<DemoContextValue>(
     () => ({
