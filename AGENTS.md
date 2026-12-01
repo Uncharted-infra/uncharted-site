@@ -9,9 +9,10 @@ Stack: Next.js 16 (App Router) + React 19 + Tailwind v4 + TypeScript strict + **
 Uncharted is a **platform for independent sweets-shop owners** — not a physical store and (for now) not a consumer ordering marketplace. The site's job is owner acquisition:
 
 - `/` — landing. Owner-first pitch: hero + product-mock dashboard preview, flavor-trend marquee, how-it-works, network insights, CTA.
-- `/platform` — module tour (Overview, Orders, Inventory, Flavor Lab) built from the demo cards + how-it-works steps.
+- `/product` — module tour (Overview, Orders, Inventory, Flavor Lab) built from the demo cards + how-it-works steps.
+- `/use-cases` — by shop type (tabs with a "day at the counter" timeline) and by job (cards linking into `/product`).
 - `/pricing` — free-while-building plan, early shop promise, roadmap, pricing FAQ.
-- Nav: Uncharted · Home · Platform · Pricing · Log in.
+- Nav: Uncharted · Home · Product · Use cases · Pricing · Log in (links collapse into a menu below `sm`).
 - All conversion CTAs point to the map app: `/dashboard` (demo), `/signup` (CTA label: "Sign up" — never "Claim your shop"), `/login`.
 
 Consumer marketplace routes (`/shops`, `/cart`, `/checkout`, `/flavors`, `/owners`) were built then **cut** — do not restore without user direction. Seed data layer remains for future reuse.
@@ -38,4 +39,23 @@ Consumer marketplace routes (`/shops`, `/cart`, `/checkout`, `/flavors`, `/owner
 - TypeScript strict, zod at data boundaries.
 - `pnpm lint` + `pnpm build` must pass before calling work done.
 - Run `pnpm dev` on :3000 and verify in the browser.
-- No commits/pushes unless the user asks (see root `../AGENTS.md`).
+- No commits/pushes unless the user asks (see root `../AGENTS.md`). Exception: Devin, below.
+
+## Agent lanes (Cursor vs Devin)
+
+Two agents work in parallel, split by layer. This repo is mostly **Cursor's** lane: it's a taste-first marketing site. Stay in your lane; if a task needs a change in the other lane, make the smallest change that unblocks you and list it under **"Cross-lane changes"** in your summary or PR body.
+
+| Lane | Owner | Paths |
+|------|-------|-------|
+| Taste + UI | **Cursor** (interactive with Ayush) | `src/app/**`, `src/components/**`, `src/app/globals.css`, `src/lib/fonts.ts`, copy, icons, motion |
+| Systems | **Devin** (async) | `src/lib/data/**` (types, seed, provider), config files (`next.config.ts`, `eslint.config.mjs`, `tsconfig.json`), deps, tests, lint/build fixes |
+
+- Devin does not touch copy, layout, or styling — even to "clean up".
+- `src/lib/data/types.ts` is the seam. Devin owns it; Cursor may add an optional field (with seed data) when the UI needs it.
+
+**Devin rules:**
+
+- Branch `devin/<short-description>` off `main` (unless the task names a base). Never commit to `feature/*` / `fix/*` / `main`.
+- May push its own `devin/*` branches and open **draft** PRs without asking. Never merge, never mark ready for review, never deploy or touch Vercel env vars, never commit `.env*`.
+- Running locally: use a git worktree (`git worktree add ~/Desktop/Uncharted-worktrees/site-<desc> -b devin/<desc> main`), not the main checkout. Ports 3000/3001 are reserved; use **3100**: `pnpm exec next dev -p 3100`.
+- Done = `pnpm lint` + `pnpm build` green + draft PR whose body says what changed, how it was tested, cross-lane changes, and what Cursor needs to do next.

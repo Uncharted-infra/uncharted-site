@@ -11,6 +11,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import Link from "next/link";
 import type { MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { FeatureRow, type FeatureChip } from "@/components/site/feature-row";
@@ -123,6 +124,11 @@ export function Benefits() {
           {s.figure(flavors)}
         </FeatureRow>
       ))}
+      <div className="flex justify-start pb-2">
+        <Button render={<Link href="/product" />} variant="neutral">
+          See the product
+        </Button>
+      </div>
     </div>
   );
 }

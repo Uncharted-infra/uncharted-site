@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FeatureRow } from "@/components/site/feature-row";
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
@@ -27,12 +28,13 @@ import {
   TrendingFlavorsCard,
 } from "@/components/site/landing/demo/cards";
 import { inventory, orders } from "@/components/site/landing/demo/mock-data";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { data } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Platform",
+  title: "Product",
   description:
     "Storefront, orders, inventory, and flavor trends for independent sweet shops — in one dashboard.",
 };
@@ -50,12 +52,12 @@ const STEPS = [
   { n: "03", title: "Watch it chart", body: "Orders, inventory, and trends fill in as you sell.", fill: "bg-secondary-background" },
 ];
 
-export default async function PlatformPage() {
+export default async function ProductPage() {
   const flavors = await data.getFlavorTrends(6);
   return (
     <div className="flex flex-col">
       <PageHeader
-        eyebrow="The platform"
+        eyebrow="Product"
         title={
           <>
             Everything your{" "}
@@ -176,6 +178,11 @@ export default async function PlatformPage() {
             </Reveal>
           ))}
         </div>
+        <Reveal delay={200}>
+          <Button render={<Link href="/use-cases" />} variant="neutral" className="mt-10">
+            See it for your shop
+          </Button>
+        </Reveal>
       </section>
 
       <div className="h-8 sm:h-12" />

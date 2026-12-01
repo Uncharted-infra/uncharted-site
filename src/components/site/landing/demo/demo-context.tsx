@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { FlavorTrend } from "@/lib/data";
 
 export type DemoTab = "overview" | "orders" | "inventory" | "flavors";
@@ -22,6 +22,11 @@ export function DemoProvider({
   children: React.ReactNode;
 }) {
   const [tab, setTab] = useState<DemoTab>("overview");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("orders") === "1") setTab("orders");
+  }, []);
 
   const value = useMemo<DemoContextValue>(
     () => ({

@@ -44,7 +44,7 @@ export function PageHeader({
         {body}
       </p>
       <div className={cn("mt-8 flex gap-3", rise, "[animation-delay:350ms]")}>
-        <Button render={<a href={`${mapOrigin}/signup`} />}>Get started</Button>
+        <Button render={<a href={`${mapOrigin}/signup`} />}>Sign up</Button>
         <Button render={<a href={`${mapOrigin}/dashboard`} />} variant="neutral">
           See the demo
         </Button>

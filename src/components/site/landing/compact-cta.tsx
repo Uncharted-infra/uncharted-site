@@ -13,19 +13,13 @@ export function CompactCta() {
             <br />
             charted.
           </h2>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-10 flex justify-center">
             <Button
               render={<a href={`${mapOrigin}/signup`} />}
               variant="neutral"
               className="h-11 px-5 text-base"
             >
               Sign up
-            </Button>
-            <Button
-              render={<a href={`${mapOrigin}/dashboard`} />}
-              className="h-11 border-2 border-border bg-blue px-5 text-base text-blue-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none"
-            >
-              See the demo
             </Button>
           </div>
         </div>

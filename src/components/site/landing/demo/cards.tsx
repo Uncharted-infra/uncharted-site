@@ -211,6 +211,7 @@ export function OrdersTable({ rows = orders }: { rows?: Order[] }) {
             <TableRow className="bg-sand-deep">
               <TableHead className="h-9 pl-4 font-mono text-[10px] font-bold uppercase">#</TableHead>
               <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Customer</TableHead>
+              <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Type</TableHead>
               <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Items</TableHead>
               <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Pickup</TableHead>
               <TableHead className="h-9 pr-4 text-right font-mono text-[10px] font-bold uppercase">
@@ -223,6 +224,7 @@ export function OrdersTable({ rows = orders }: { rows?: Order[] }) {
               <TableRow key={o.id}>
                 <TableCell className="py-2.5 pl-4 font-mono text-xs font-bold">{o.id}</TableCell>
                 <TableCell className="py-2.5 font-medium">{o.customer}</TableCell>
+                <TableCell className="py-2.5 font-mono text-xs font-bold">{o.kind ?? "Now"}</TableCell>
                 <TableCell className="py-2.5 text-muted-foreground">{o.items}</TableCell>
                 <TableCell className="py-2.5 font-mono text-xs font-bold text-muted-foreground">
                   {o.pickup}

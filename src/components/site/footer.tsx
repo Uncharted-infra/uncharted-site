@@ -8,12 +8,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-8 sm:flex-row">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-block size-4 border-2 border-border bg-main" />
-              <span className="font-display text-xl font-extrabold">
-                Uncharted
-              </span>
-            </div>
+            <span className="font-display text-xl font-extrabold">Uncharted</span>
             <p className="mt-2 max-w-xs text-sm font-medium text-muted-foreground">
               The platform for independent sweet shops.
             </p>
@@ -33,8 +28,11 @@ export function Footer() {
             </div>
             <div className="flex flex-col gap-2">
               <span className="font-bold text-muted-foreground">Product</span>
-              <Link href="/platform" className="font-bold hover:text-main">
-                Platform
+              <Link href="/product" className="font-bold hover:text-main">
+                Product
+              </Link>
+              <Link href="/use-cases" className="font-bold hover:text-main">
+                Use cases
               </Link>
               <Link href="/pricing" className="font-bold hover:text-main">
                 Pricing

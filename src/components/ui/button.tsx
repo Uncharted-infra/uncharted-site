@@ -40,16 +40,43 @@ function Button({
   className,
   variant,
   size,
+  render,
+  nativeButton,
   ...props
 }: React.ComponentProps<typeof ButtonPrimitive> &
   VariantProps<typeof buttonVariants>) {
+  const classes = cn(buttonVariants({ variant, size, className }))
+
+  // Anchors passed through `render` are links, not buttons. Rendering them with
+  // Base UI's Button forces `role="button"` and logs a nativeButton warning.
+  if (isLinkRender(render)) {
+    return React.cloneElement(render, {
+      ...props,
+      className: cn(classes, render.props.className),
+      "data-slot": "button",
+    } as React.HTMLAttributes<HTMLElement>)
+  }
+
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={classes}
+      render={render}
+      nativeButton={nativeButton}
       {...props}
     />
   )
+}
+
+function isLinkRender(
+  render: React.ComponentProps<typeof ButtonPrimitive>["render"],
+): render is React.ReactElement<{ className?: string }> {
+  if (render == null || typeof render === "function" || !React.isValidElement(render)) {
+    return false
+  }
+  if (render.type === "a") return true
+  const href = (render.props as { href?: unknown }).href
+  return typeof href === "string"
 }
 
 export { Button, buttonVariants }
