@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { readDoorOrders } from "@/components/site/door/orders";
 import { OrdersTable } from "../cards";
 import { orders, type Order } from "../mock-data";
+import { StatusBadge } from "@/components/shared-kit/controls";
 
 export function OrdersTab() {
   const [extra, setExtra] = useState<Order[]>([]);
@@ -17,10 +18,10 @@ export function OrdersTab() {
 
   return (
     <div className="flex flex-col gap-4 px-5 py-5">
-      <p className="font-mono text-xs font-bold text-muted-foreground">
-        Today <span className="text-foreground">{38 + extra.length} orders</span> ·{" "}
-        <span className="rounded-base bg-main px-1.5 py-0.5 text-main-foreground">{3 + extra.length} preparing</span>
-      </p>
+      <div className="uc-actions">
+        <StatusBadge tone="muted">Today · {38 + extra.length} orders</StatusBadge>
+        <StatusBadge tone="attention">{3 + extra.length} preparing</StatusBadge>
+      </div>
       <OrdersTable rows={[...extra, ...orders]} />
     </div>
   );

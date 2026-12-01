@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@/components/shared-kit/controls";
 import { Reveal } from "@/components/site/reveal";
 import { AskUncharted } from "./ask-uncharted";
 
@@ -44,10 +44,10 @@ export function Faq({
   title?: string;
 }) {
   return (
-    <section id="faq" className="mx-auto w-full site-gutter py-16 sm:py-24">
+    <section id="faq" className="mx-auto w-full scroll-mt-24 py-16 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <Reveal>
-          <h2 className="font-display text-page-title font-heading tracking-tight text-balance md:text-section">
+          <h2>
             {title}
           </h2>
           <p className="mt-3 max-w-xs font-medium text-muted-foreground text-pretty">
@@ -58,10 +58,10 @@ export function Faq({
           <Accordion className="flex flex-col gap-4">
             {items.map((f) => (
               <AccordionItem key={f.q} value={f.q}>
-                <AccordionTrigger className="px-4 text-base font-bold">
+                <AccordionTrigger>
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent className="font-medium text-muted-foreground">
+                <AccordionContent>
                   {f.a}
                 </AccordionContent>
               </AccordionItem>

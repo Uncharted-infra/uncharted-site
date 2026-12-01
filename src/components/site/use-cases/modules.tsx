@@ -6,7 +6,7 @@ import {
   Store,
   type LucideIcon,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/shared-kit/controls";
 
 export type ModuleId = "overview" | "orders" | "inventory" | "flavor-lab" | "storefront";
 
@@ -21,9 +21,9 @@ export const MODULES: Record<ModuleId, { name: string; icon: LucideIcon; href: s
 export function ModuleBadge({ id }: { id: ModuleId }) {
   const m = MODULES[id];
   return (
-    <Badge variant="neutral" className="gap-1 font-mono text-xs font-bold">
+    <StatusBadge>
       <m.icon data-icon="inline-start" />
       {m.name}
-    </Badge>
+    </StatusBadge>
   );
 }

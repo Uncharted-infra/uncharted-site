@@ -1,12 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CircleAlert } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Price } from "@/components/ui/price";
-import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
+import { Alert, Button, Card, CardContent, Field, Price, RadioGroup, Select, Separator, StatusBadge, Textarea, formatPrice } from "@/components/shared-kit/controls";
 import type { OrderKind } from "@/components/site/landing/demo/mock-data";
 import { saveDoorOrder } from "./orders";
 
@@ -18,6 +13,8 @@ const KINDS: { id: Kind; label: OrderKind; hint: string }[] = [
   { id: "preorder", label: "Preorder", hint: "Pick a day" },
   { id: "custom", label: "Custom", hint: "A note and a date" },
 ];
+
+const KIND_OPTIONS = KINDS.map(({ id, label, hint }) => ({ id, text: label + " — " + hint }));
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 const DAY_LABEL: Record<(typeof DAYS)[number], string> = {
@@ -91,27 +88,13 @@ export function Door({
     onPlaced();
   }
 
-  function errorProps(field: string) {
-    return error?.field === field
-      ? { "aria-invalid": true, "aria-describedby": `door-${field}-error` }
-      : {};
-  }
-
-  function fieldError(field: string) {
-    if (error?.field !== field) return null;
-    return (
-      <span id={`door-${field}-error`} role="alert" className="flex items-center gap-2 text-sm font-bold">
-        <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-        {error.message}
-      </span>
-    );
-  }
+  const fieldError = (field: string) => error?.field === field ? error.message : undefined;
 
   if (placed) {
     return (
-      <div className="site-gutter mx-auto max-w-3xl py-16">
-        <p className="font-mono text-xs font-bold tracking-wide uppercase">Demo: on the counter</p>
-        <h2 className="mt-3 font-display text-page-title font-heading tracking-tight md:text-section">
+      <div className="grid max-w-3xl justify-items-start gap-4 py-16">
+        <StatusBadge tone="info">Demo: on the counter</StatusBadge>
+        <h2>
           Order {placed}
         </h2>
         <p role="status" className="mt-4 max-w-prose text-base">
@@ -119,7 +102,7 @@ export function Door({
         </p>
         <Button
           type="button"
-          className="mt-8"
+          size="lg"
           onClick={() => document.getElementById("demo")?.scrollIntoView({ block: "start" })}
         >
           See it in Orders
@@ -129,10 +112,10 @@ export function Door({
   }
 
   return (
-    <div className="site-gutter mx-auto grid max-w-6xl gap-12 py-12 lg:grid-cols-2 lg:py-16">
+    <div className="grid items-start gap-12 py-12 lg:grid-cols-2 lg:py-16">
       <div>
-        <p className="font-mono text-xs font-bold tracking-wide uppercase">Shop door demo</p>
-        <h2 className="mt-3 font-display text-page-title font-heading tracking-tight md:text-section">{name}</h2>
+        <StatusBadge tone="info">Shop door demo</StatusBadge>
+        <h2 className="mt-3">{name}</h2>
         <p className="mt-4 max-w-prose text-base">
           Try a sample order from this fictional shop. It appears only in the demo dashboard on this device.
         </p>
@@ -140,132 +123,90 @@ export function Door({
           {DAYS.map((day) => (
             <li key={day} className="flex justify-between gap-6 font-medium">
               <span>{DAY_LABEL[day]}</span>
-              <span className="font-mono text-sm font-bold">{hours[day] ?? "Closed"}</span>
+              <span className="uc-mono">{hours[day] ?? "Closed"}</span>
             </li>
           ))}
         </ul>
         <ul className="mt-10 flex flex-col gap-4">
           {menu.map((item) => (
-            <li key={item.id} className="border-t-2 border-border pt-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <p className="font-display text-panel-sm font-heading">{item.name}</p>
+            <li key={item.id} className="grid gap-2">
+              <Separator />
+              <div className="uc-between">
+                <h3>{item.name}</h3>
                 <Price cents={item.priceCents} className="shrink-0 text-right" />
               </div>
-              <p className="mt-1 text-sm font-medium text-muted-foreground">{item.description}</p>
+              <p>{item.description}</p>
             </li>
           ))}
         </ul>
       </div>
 
-      <form
-        noValidate
-        onSubmit={onSubmit}
-        onChange={(event) => {
-          const { target } = event;
-          if (
-            (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) &&
-            error?.field === target.name
-          ) {
-            setError(null);
-          }
-        }}
-        className="flex w-full min-w-0 max-w-[40rem] flex-col gap-6 rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow sm:p-6"
-      >
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-bold">Order type (required)</legend>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {KINDS.map((k) => (
-              <label
-                key={k.id}
-                className={cn(
-                  "flex min-h-touch-target cursor-pointer items-center gap-2 rounded-base border-2 border-border px-2 py-2",
-                  kind === k.id ? "bg-accent text-accent-foreground" : "bg-secondary-background"
-                )}
-              >
-                <input
-                  type="radio"
-                  name="kind"
-                  value={k.id}
-                  checked={kind === k.id}
-                  required
-                  onChange={() => { setKind(k.id); setError(null); }}
-                  className="size-4 shrink-0 accent-foreground"
-                />
-                <span>
-                  <span className="block text-sm font-bold">{k.label}</span>
-                  <span className="block text-xs">{k.hint}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="grid gap-2">
-          <label htmlFor="door-customer" className="text-sm font-bold">Sample name (required)</label>
-          <Input
-            id="door-customer"
-            name="customer"
-            required
-            autoComplete="off"
-            {...errorProps("customer")}
-          />
-          {fieldError("customer")}
-        </div>
-
-        <div className="grid gap-2">
-          <label htmlFor="door-item" className="text-sm font-bold">Item (required)</label>
-          <select
-            id="door-item"
-            name="item"
-            required
-            defaultValue={menu[0]?.id}
-            className="kit-field h-touch-target w-full md:h-10 [@media(pointer:coarse)]:h-touch-target"
-            {...errorProps("item")}
+      <Card>
+        <CardContent>
+          <form
+            className="uc-stack"
+            noValidate
+            onSubmit={onSubmit}
+            onChange={(event) => {
+              const { target } = event;
+              if (
+                (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) &&
+                error?.field === target.name
+              ) {
+                setError(null);
+              }
+            }}
           >
-            {menu.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-          {fieldError("item")}
-        </div>
-
-        {kind !== "now" ? (
-          <div className="grid gap-2">
-            <label htmlFor="door-day" className="text-sm font-bold">Pickup day (required)</label>
-            <Input
-              id="door-day"
-              name="day"
-              type="date"
-              required
-              {...errorProps("day")}
+            <RadioGroup
+              label="Order type (required)"
+              options={KIND_OPTIONS.map(({ text }) => text)}
+              value={KIND_OPTIONS.find(({ id }) => id === kind)?.text ?? KIND_OPTIONS[0].text}
+              onValueChange={(value) => {
+                const selected = KIND_OPTIONS.find(({ text }) => text === value);
+                if (selected) {
+                  setKind(selected.id);
+                  setError(null);
+                }
+              }}
             />
-            {fieldError("day")}
-          </div>
-        ) : null}
-
-        <div className="grid gap-2">
-          <label htmlFor="door-note" className="text-sm font-bold">Note {kind === "custom" ? "(required)" : "(optional)"}</label>
-          <Textarea
-            id="door-note"
-            name="note"
-            required={kind === "custom"}
-            rows={3}
-            placeholder={kind === "custom" ? "Inscription, size, flavor" : ""}
-            {...errorProps("note")}
-          />
-          {fieldError("note")}
-        </div>
-
-        {saveError && (
-          <p role="alert" className="flex items-start gap-2 text-sm font-bold">
-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-            Could not save this sample order. Allow local storage in your browser, then try again.
-          </p>
-        )}
-        <Button type="submit">Place sample order</Button>
-      </form>
+            <Field label="Sample name (required)" name="customer" required autoComplete="off" error={fieldError("customer")} />
+            <div className="uc-stack">
+              <Select
+                label="Menu item (required)"
+                name="item"
+                required
+                defaultValue=""
+                aria-invalid={!!fieldError("item") || undefined}
+                aria-describedby={fieldError("item") ? "door-item-error" : undefined}
+                options={[
+                  { value: "", label: "Select an item" },
+                  ...menu.map(({ id, name, priceCents }) => ({ value: id, label: `${name} · ${formatPrice(priceCents)}` })),
+                ]}
+              />
+              {fieldError("item") && (
+                <div id="door-item-error">
+                  <Alert title="Menu selection required" tone="attention" urgent>{fieldError("item")}</Alert>
+                </div>
+              )}
+            </div>
+            {kind !== "now" && <Field label="Pickup day (required)" name="day" type="date" required error={fieldError("day")} />}
+            <Textarea
+              label={kind === "custom" ? "Note (required)" : "Note (optional)"}
+              name="note"
+              required={kind === "custom"}
+              rows={3}
+              help={kind === "custom" ? "Include the inscription, size, or flavor." : undefined}
+              error={fieldError("note")}
+            />
+            {saveError && (
+              <Alert title="Could not save this sample order" tone="attention" urgent>
+                Allow local storage in your browser, then try again.
+              </Alert>
+            )}
+            <Button size="lg" type="submit">Place sample order</Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

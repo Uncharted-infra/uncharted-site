@@ -1,21 +1,13 @@
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 
 export function HeroCopy() {
   return (
-    <div>
-      <h1 className="max-w-2xl font-display text-hero-mobile font-heading tracking-tight text-balance md:text-hero">
-        One <span className="bg-main px-2 text-main-foreground">dashboard</span>{" "}
-        for your shop
-      </h1>
-      <p className="mt-6 max-w-xl text-base text-pretty">
-        Every order, what&apos;s left in stock, and which flavors are about to
-        sell.
-      </p>
-      <div className="mt-8">
-        <Button render={<a href={`${mapOrigin}/signup`} />}>Sign up</Button>
-      </div>
+    <div className="grid justify-items-start gap-6">
+      <h1 className="max-w-3xl text-balance">One dashboard for your shop</h1>
+      <p className="max-w-prose">Every order, what&apos;s left in stock, and which flavors are about to sell.</p>
+      <a href={`${mapOrigin}/signup`} className={buttonVariants({ size: "lg" })}>Sign up</a>
     </div>
   );
 }

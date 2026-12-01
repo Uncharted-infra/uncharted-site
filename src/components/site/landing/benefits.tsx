@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import type { MouseEvent } from "react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { FeatureRow, type FeatureChip } from "@/components/site/feature-row";
 import { useDemo, type DemoTab } from "./demo/demo-context";
 import {
@@ -35,7 +35,6 @@ const SECTIONS: {
   body: string;
   cta: string;
   tab: DemoTab;
-  stage: string;
   figure: (flavors: FlavorTrend[]) => React.ReactNode;
 }[] = [
   {
@@ -49,7 +48,6 @@ const SECTIONS: {
     body: "Revenue by day, item, and hour. See what sells, when it sells, and what to bake more of.",
     cta: "Explore the dashboard",
     tab: "overview",
-    stage: "bg-blue",
     figure: () => (
       <div className="flex flex-col gap-4">
         <StatCards compact />
@@ -68,7 +66,6 @@ const SECTIONS: {
     body: "Inventory tracks every sale and tells you what to order before it's gone.",
     cta: "Explore inventory",
     tab: "inventory",
-    stage: "bg-main",
     figure: () => (
       <div className="flex flex-col gap-4">
         <SuggestionCard />
@@ -87,7 +84,6 @@ const SECTIONS: {
     body: "See which flavors are climbing across every shop on Uncharted, then make yours first.",
     cta: "Explore Flavor Lab",
     tab: "flavors",
-    stage: "bg-sand-deep",
     figure: (flavors) => <TrendingFlavorsCard flavors={flavors} />,
   },
 ];
@@ -98,7 +94,7 @@ export function Benefits() {
     if (showInDemo(tab)) event.preventDefault();
   };
   return (
-    <div className="mx-auto mt-12 w-full site-gutter sm:mt-20">
+    <div className="mx-auto mt-12 w-full sm:mt-20">
       {SECTIONS.map((s) => (
         <FeatureRow
           key={s.id}
@@ -106,28 +102,23 @@ export function Benefits() {
           chips={s.chips}
           title={s.title}
           body={s.body}
-          stage={s.stage}
           action={
-            <Button
-              render={
-                <a
-                  href={`${mapOrigin}/dashboard`}
-                  onClick={explore(s.tab)}
-                />
-              }
-              className="mt-6"
+            <a
+              href={`${mapOrigin}/dashboard`}
+              onClick={explore(s.tab)}
+              className={buttonVariants({ size: "lg" })}
             >
               {s.cta}
-            </Button>
+            </a>
           }
         >
           {s.figure(flavors)}
         </FeatureRow>
       ))}
       <div className="flex justify-start pb-2">
-        <Button render={<Link href="/product" />} variant="neutral">
+        <Link href="/product" className={buttonVariants({ variant: "neutral", size: "lg" })}>
           See the product
-        </Button>
+        </Link>
       </div>
     </div>
   );

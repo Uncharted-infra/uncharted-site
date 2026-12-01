@@ -1,7 +1,6 @@
 "use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
+import { Card, CardContent, CardHeader, Separator, Tabs } from "@/components/shared-kit/controls";
 import { MODULES, ModuleBadge, type ModuleId } from "./modules";
 
 type ShopType = {
@@ -11,7 +10,6 @@ type ShopType = {
   body: string;
   helps: { module: ModuleId; text: string }[];
   day: { time: string; text: string; module: ModuleId }[];
-  stage: string;
 };
 
 const SHOP_TYPES: ShopType[] = [
@@ -31,7 +29,6 @@ const SHOP_TYPES: ShopType[] = [
       { time: "12:00", text: "Butter running low — reorder suggested before Saturday", module: "inventory" },
       { time: "4:00", text: "Croissants sold out by 11. Bake a dozen more tomorrow.", module: "overview" },
     ],
-    stage: "bg-blue",
   },
   {
     id: "scoop-shops",
@@ -49,7 +46,6 @@ const SHOP_TYPES: ShopType[] = [
       { time: "7:00", text: "Evening rush: pickups queued by time", module: "orders" },
       { time: "10:00", text: "Brown butter was this week's top scoop", module: "overview" },
     ],
-    stage: "bg-main",
   },
   {
     id: "candy-makers",
@@ -67,7 +63,6 @@ const SHOP_TYPES: ShopType[] = [
       { time: "3:00", text: "Pickups for the afternoon, in order", module: "orders" },
       { time: "6:00", text: "Sea salt caramels outsold everything this week", module: "overview" },
     ],
-    stage: "bg-sand-deep",
   },
   {
     id: "patisseries",
@@ -85,7 +80,6 @@ const SHOP_TYPES: ShopType[] = [
       { time: "1:00", text: "Miso caramel is climbing — worth a weekend special", module: "flavor-lab" },
       { time: "5:00", text: "Vanilla bean low — reorder suggested", module: "inventory" },
     ],
-    stage: "bg-blue",
   },
   {
     id: "cake-studios",
@@ -103,25 +97,18 @@ const SHOP_TYPES: ShopType[] = [
       { time: "2:00", text: "New birthday order for next Saturday", module: "storefront" },
       { time: "5:00", text: "Best month for custom cakes so far", module: "overview" },
     ],
-    stage: "bg-main",
   },
 ];
 
 export function ShopTypes() {
   return (
-    <Tabs defaultValue={SHOP_TYPES[0].id}>
-      <TabsList aria-label="Shop types" className="flex-wrap justify-start gap-1">
-        {SHOP_TYPES.map((s) => (
-          <TabsTrigger key={s.id} value={s.id}>
-            {s.label}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {SHOP_TYPES.map((s) => (
-        <TabsContent key={s.id} value={s.id} className="mt-8">
+    <Tabs tabs={SHOP_TYPES.map((s) => ({
+      value: s.id,
+      label: s.label,
+      content: (
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
-              <h3 className="font-display text-page-title font-heading tracking-tight text-balance md:text-section">
+              <h3>
                 {s.title}
               </h3>
               <p className="mt-4 max-w-md text-base text-pretty">
@@ -136,40 +123,35 @@ export function ShopTypes() {
                 ))}
               </ul>
             </div>
-            <div
-              className={cn(
-                "rounded-base border-2 border-border p-6 shadow-shadow sm:p-10",
-                s.stage
-              )}
-            >
-              <div className="overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow">
-                <p className="border-b-2 border-border px-4 py-3 font-mono text-xs font-bold tracking-wide uppercase">
-                  Demo: a day at the counter
-                </p>
+            <Card>
+              <CardHeader><p className="uc-eyebrow">Demo: a day at the counter</p></CardHeader>
+              <CardContent>
                 <ol>
                   {s.day.map((d) => {
                     const Icon = MODULES[d.module].icon;
                     return (
                       <li
                         key={d.time}
-                        className="flex items-start gap-4 border-b-2 border-border px-4 py-4 last:border-b-0"
+                        className="grid gap-3 py-2"
                       >
-                        <span className="w-12 shrink-0 font-mono text-sm font-bold">{d.time}</span>
+                        <Separator />
+                        <div className="flex items-start gap-4">
+                        <span className="uc-mono w-12 shrink-0">{d.time}</span>
                         <span className="flex-1 text-sm font-medium">{d.text}</span>
                         <Icon
                           className="mt-0.5 size-4 shrink-0"
                           strokeWidth={2.5}
                           aria-label={MODULES[d.module].name}
                         />
+                        </div>
                       </li>
                     );
                   })}
                 </ol>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           </div>
-        </TabsContent>
-      ))}
-    </Tabs>
+      ),
+    }))} />
   );
 }

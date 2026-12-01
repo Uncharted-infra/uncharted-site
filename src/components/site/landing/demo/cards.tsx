@@ -1,15 +1,21 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  Alert,
+  Card,
+  CardContent,
+  CardHeader,
+  EmptyState,
+  MetricCard,
+  Progress,
+  StatusBadge,
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/shared-kit/controls";
 import type { FlavorTrend } from "@/lib/data";
-import { cn } from "@/lib/utils";
 import {
   inventory,
   orders,
@@ -22,29 +28,16 @@ import {
   type Order,
 } from "./mock-data";
 
-const STAT_FILLS = [
-  "bg-main text-main-foreground",
-  "bg-blue",
-  "bg-secondary-background",
-  "bg-sand-deep",
-];
-
-export function StatCards({ compact }: { compact?: boolean }) {
+export function StatCards({ compact = false }: { compact?: boolean }) {
   const items = compact ? statCards.slice(0, 2) : statCards;
   return (
-    <div className={cn("grid gap-3", compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4")}>
-      {items.map((s, i) => (
-        <Card key={s.label} size="sm" className={STAT_FILLS[i % STAT_FILLS.length]}>
-          <CardContent>
-            <p className="font-mono text-xs font-bold uppercase">{s.label}</p>
-            <p className={cn(
-              "mt-1 font-bold",
-              s.numeric ? "break-words font-mono text-panel-sm tabular-nums xl:text-page-title" : "text-base"
-            )}>
-              {s.value}
-            </p>
-            {s.delta && <p className="font-mono text-xs font-bold">{s.delta}</p>}
-          </CardContent>
+    <div className="grid gap-4 sm:grid-cols-2">
+      {items.map(({ label, value, delta, numeric }) => numeric ? (
+        <MetricCard key={label} label={label} value={value} detail={`This week · ${delta} vs. last week`} />
+      ) : (
+        <Card key={label}>
+          <CardHeader><p className="uc-eyebrow">{label}</p></CardHeader>
+          <CardContent><p>{value}</p></CardContent>
         </Card>
       ))}
     </div>
@@ -55,25 +48,11 @@ export function RevenueChartCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
-          Revenue by day
-        </CardTitle>
+        <h3>Revenue by day</h3>
+        <p className="uc-help">Fictional activity as a percentage of the demo chart scale.</p>
       </CardHeader>
-      <CardContent>
-        <div className="flex h-32 items-end gap-2">
-          {revenueByDay.map((d, i) => (
-            <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-              <div
-                className={cn(
-                  "w-full rounded-t-base border-2 border-border",
-                  i === revenueByDay.length - 1 ? "bg-main" : "bg-blue"
-                )}
-                style={{ height: `${d.value}%` }}
-              />
-              <span className="font-mono text-xs font-bold">{d.day}</span>
-            </div>
-          ))}
-        </div>
+      <CardContent className="grid gap-3">
+        {revenueByDay.map(({ day, value }) => <Progress key={day} label={day} value={value} />)}
       </CardContent>
     </Card>
   );
@@ -81,24 +60,24 @@ export function RevenueChartCard() {
 
 export function TopItemsCard() {
   return (
-    <Card className="gap-0 py-0">
-      <CardHeader className="border-b-2 border-border bg-sand-deep py-3">
-        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
-          Top items
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="px-0">
-        <Table scrollLabel="Sample top items">
+    <Card className="min-w-0">
+      <CardHeader><h3>Top items</h3></CardHeader>
+      <CardContent>
+        <Table>
+          <TableCaption>Sample top items · USD</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col">Item</TableHead>
+              <TableHead className="text-right" scope="col">Units</TableHead>
+              <TableHead className="text-right" scope="col">Revenue</TableHead>
+            </TableRow>
+          </TableHeader>
           <TableBody>
-            {topItems.map((t) => (
-              <TableRow key={t.item}>
-                <TableCell className="pl-4 font-medium">{t.item}</TableCell>
-                <TableCell className="text-right font-mono text-xs font-bold tabular-nums">
-                  {t.units}
-                </TableCell>
-                <TableCell className="pr-4 text-right font-mono text-xs font-bold tabular-nums">
-                  {t.revenue}
-                </TableCell>
+            {topItems.map(({ item, units, revenue }) => (
+              <TableRow key={item}>
+                <TableCell>{item}</TableCell>
+                <TableCell className="uc-mono text-right tabular-nums">{units}</TableCell>
+                <TableCell className="uc-mono text-right tabular-nums">{revenue}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -110,20 +89,14 @@ export function TopItemsCard() {
 
 export function ReorderCard() {
   return (
-    <Card className="gap-0 py-0">
-      <CardHeader className="border-b-2 border-border bg-sand-deep py-3">
-        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
-          Reorder soon
-        </CardTitle>
-      </CardHeader>
+    <Card>
+      <CardHeader><h3>Reorder soon</h3></CardHeader>
       <CardContent>
-        <ul className="flex flex-col gap-2.5">
-          {reorderSoon.map((s, i) => (
-            <li key={s.item} className="flex items-center justify-between gap-2 text-sm font-medium">
-              <span className="truncate">{s.item}</span>
-              <Badge variant={i === 0 ? "default" : "neutral"} className="font-mono font-bold">
-                {s.left}
-              </Badge>
+        <ul className="grid gap-3">
+          {reorderSoon.map(({ item, left }, index) => (
+            <li key={item} className="uc-between">
+              <span>{item}</span>
+              <StatusBadge tone={index === 0 ? "attention" : "neutral"}>{left}</StatusBadge>
             </li>
           ))}
         </ul>
@@ -134,62 +107,35 @@ export function ReorderCard() {
 
 export function SuggestionCard() {
   return (
-    <Card className="bg-blue">
-      <CardContent className="flex items-start gap-3">
-        <span className="mt-1 size-3 shrink-0 border-2 border-border bg-secondary-background" />
-        <div>
-          <p className="font-display text-base font-extrabold">
-            Order 12 lb pistachio paste before Thursday
-          </p>
-          <p className="mt-0.5 font-mono text-xs font-bold">
-            Usage up 37% w/w
-          </p>
-        </div>
-      </CardContent>
-    </Card>
+    <Alert title="Sample reorder suggestion">
+      At this pace, pistachio paste will run out in about two days.
+    </Alert>
   );
 }
 
 export function InventoryTable({ rows = inventory }: { rows?: InventoryRow[] }) {
   return (
-    <Card className="gap-0 py-0">
-      <CardContent className="px-0">
-        <Table scrollLabel="Sample inventory">
+    <Card className="min-w-0">
+      <CardContent>
+        <Table>
+          <TableCaption>Sample inventory</TableCaption>
           <TableHeader>
-            <TableRow className="bg-sand-deep">
-              <TableHead className="font-mono text-xs font-bold uppercase">
-                Ingredient
-              </TableHead>
-              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
-                On hand
-              </TableHead>
-              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
-                Per week
-              </TableHead>
-              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
-                Days left
-              </TableHead>
-              <TableHead className="pr-4" />
+            <TableRow>
+              <TableHead scope="col">Ingredient</TableHead>
+              <TableHead className="text-right" scope="col">On hand</TableHead>
+              <TableHead className="text-right" scope="col">Weekly use</TableHead>
+              <TableHead className="text-right" scope="col">Days left</TableHead>
+              <TableHead scope="col">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((r) => (
-              <TableRow key={r.name}>
-                <TableCell className="pl-4 font-medium">{r.name}</TableCell>
-                <TableCell className="text-right font-mono text-xs font-bold tabular-nums text-muted-foreground">
-                  {r.onHand}
-                </TableCell>
-                <TableCell className="text-right font-mono text-xs font-bold tabular-nums text-muted-foreground">
-                  {r.weeklyUsage}
-                </TableCell>
-                <TableCell className="text-right font-mono text-xs font-bold tabular-nums">
-                  {r.daysLeft}d
-                </TableCell>
-                <TableCell className="pr-4 text-right">
-                  {r.daysLeft <= 3 && (
-                    <Badge className="font-mono font-bold">Reorder</Badge>
-                  )}
-                </TableCell>
+            {rows.map(({ name, onHand, weeklyUsage, daysLeft }) => (
+              <TableRow key={name}>
+                <TableCell>{name}</TableCell>
+                <TableCell className="uc-mono text-right tabular-nums">{onHand}</TableCell>
+                <TableCell className="uc-mono text-right tabular-nums">{weeklyUsage}</TableCell>
+                <TableCell className="uc-mono text-right tabular-nums">{daysLeft}</TableCell>
+                <TableCell>{daysLeft <= 3 && <StatusBadge tone="attention">Reorder</StatusBadge>}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -199,44 +145,33 @@ export function InventoryTable({ rows = inventory }: { rows?: InventoryRow[] }) 
   );
 }
 
-const ORDER_STATUS_STYLES: Record<Order["status"], string> = {
-  Ready: "bg-blue",
-  Preparing: "bg-main text-main-foreground",
-  "Picked up": "bg-secondary-background",
-};
+const ORDER_TONES = { Ready: "info", Preparing: "attention", "Picked up": "muted" } as const;
 
 export function OrdersTable({ rows = orders }: { rows?: Order[] }) {
   return (
-    <Card className="gap-0 py-0">
-      <CardContent className="px-0">
-        <Table scrollLabel="Sample orders">
+    <Card className="min-w-0">
+      <CardContent>
+        <Table>
+          <TableCaption>Sample orders</TableCaption>
           <TableHeader>
-            <TableRow className="bg-sand-deep">
-              <TableHead className="font-mono text-xs font-bold uppercase">#</TableHead>
-              <TableHead className="font-mono text-xs font-bold uppercase">Customer</TableHead>
-              <TableHead className="font-mono text-xs font-bold uppercase">Type</TableHead>
-              <TableHead className="font-mono text-xs font-bold uppercase">Items</TableHead>
-              <TableHead className="font-mono text-xs font-bold uppercase">Pickup</TableHead>
-              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
-                Status
-              </TableHead>
+            <TableRow>
+              <TableHead scope="col">Order</TableHead>
+              <TableHead scope="col">Customer</TableHead>
+              <TableHead scope="col">Type</TableHead>
+              <TableHead scope="col">Items</TableHead>
+              <TableHead scope="col">Pickup</TableHead>
+              <TableHead scope="col">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((o) => (
-              <TableRow key={o.id}>
-                <TableCell className="pl-4 font-mono text-xs font-bold">{o.id}</TableCell>
-                <TableCell className="font-medium">{o.customer}</TableCell>
-                <TableCell className="font-mono text-xs font-bold">{o.kind ?? "Now"}</TableCell>
-                <TableCell className="text-muted-foreground">{o.items}</TableCell>
-                <TableCell className="font-mono text-xs font-bold text-muted-foreground">
-                  {o.pickup}
-                </TableCell>
-                <TableCell className="pr-4 text-right">
-                  <Badge className={cn("font-mono font-bold", ORDER_STATUS_STYLES[o.status])}>
-                    {o.status}
-                  </Badge>
-                </TableCell>
+            {rows.map(({ id, customer, kind, items, pickup, status }) => (
+              <TableRow key={id}>
+                <TableCell className="uc-mono">{id}</TableCell>
+                <TableCell>{customer}</TableCell>
+                <TableCell>{kind}</TableCell>
+                <TableCell>{items}</TableCell>
+                <TableCell>{pickup}</TableCell>
+                <TableCell><StatusBadge tone={ORDER_TONES[status]}>{status}</StatusBadge></TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -249,17 +184,13 @@ export function OrdersTable({ rows = orders }: { rows?: Order[] }) {
 export function SuggestedCombosCard() {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase text-muted-foreground">
-          Try next
-        </CardTitle>
-      </CardHeader>
+      <CardHeader><h3>Suggested combinations</h3></CardHeader>
       <CardContent>
-        <ul className="flex flex-col gap-4">
-          {suggestedCombos.map((c) => (
-            <li key={c.name}>
-              <p className="text-sm font-medium">{c.name}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{c.note}</p>
+        <ul className="grid gap-4">
+          {suggestedCombos.map(({ name, note }) => (
+            <li key={name}>
+              <strong>{name}</strong>
+              <p className="uc-help">{note}</p>
             </li>
           ))}
         </ul>
@@ -269,37 +200,35 @@ export function SuggestedCombosCard() {
 }
 
 export function TrendingFlavorsCard({ flavors }: { flavors: FlavorTrend[] }) {
-  const max = Math.max(...flavors.map((f) => f.unitsLastWeek));
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
-          Trending across the network
-        </CardTitle>
-      </CardHeader>
+    <Card className="min-w-0">
+      <CardHeader><h3>Trending across the network</h3></CardHeader>
       <CardContent>
-        <ul className="flex flex-col gap-3">
-          {flavors.map((f) => (
-            <li key={f.tag} className="flex items-center gap-3">
-              <span className="w-28 truncate text-sm font-medium">{f.tag}</span>
-              <div className="h-3 flex-1 overflow-hidden rounded-base border-2 border-border bg-sand-deep">
-                <div
-                  className="h-full bg-main"
-                  style={{ width: `${Math.round((f.unitsLastWeek / max) * 100)}%` }}
-                />
-              </div>
-              <span
-                className={cn(
-                  "w-12 rounded-base border-2 border-border px-1 text-center font-mono text-xs font-bold",
-                  f.wowPct >= 0 ? "bg-blue" : "bg-main text-main-foreground"
-                )}
-              >
-                {f.wowPct > 0 ? "+" : ""}
-                {f.wowPct}%
-              </span>
-            </li>
-          ))}
-        </ul>
+        {flavors.length === 0 ? (
+          <EmptyState title="No trends to show">There is no flavor activity in the sample data.</EmptyState>
+        ) : (
+          <Table>
+            <TableCaption>Sample flavor trends · last week</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead scope="col">Flavor</TableHead>
+                <TableHead className="text-right" scope="col">Units</TableHead>
+                <TableHead className="text-right" scope="col">Weekly change</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {flavors.map(({ tag, unitsLastWeek, wowPct }) => (
+                <TableRow key={tag}>
+                  <TableCell>{tag}</TableCell>
+                  <TableCell className="uc-mono text-right tabular-nums">{unitsLastWeek}</TableCell>
+                  <TableCell className="text-right">
+                    <StatusBadge tone={wowPct >= 0 ? "info" : "attention"}>{wowPct > 0 ? "+" : ""}{wowPct}%</StatusBadge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </CardContent>
     </Card>
   );

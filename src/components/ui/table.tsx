@@ -2,9 +2,9 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-function Table({ className, scrollLabel, ...props }: React.ComponentProps<"table"> & { scrollLabel: string }) {
+function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div aria-label={scrollLabel} role="region" tabIndex={0} className="relative w-full overflow-auto focus-visible:outline-offset-[-2px]">
+    <div className="relative w-full overflow-auto">
       <table
         data-slot="table"
         className={cn(
@@ -31,7 +31,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0 [&_tr]:h-14", className)}
+      className={cn("[&_tr:last-child]:border-0", className)}
       {...props}
     />
   )
@@ -67,7 +67,6 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
-      scope="col"
       className={cn(
         "h-12 px-4 text-left align-middle font-heading text-foreground [&:has([role=checkbox])]:pr-0",
         className,

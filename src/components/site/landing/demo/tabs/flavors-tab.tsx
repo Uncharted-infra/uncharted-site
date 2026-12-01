@@ -4,7 +4,7 @@ import { SuggestedCombosCard, TrendingFlavorsCard } from "../cards";
 export function FlavorsTab() {
   const { flavors } = useDemo();
   return (
-    <div className="grid gap-4 px-5 py-5 sm:grid-cols-[2fr_1fr]">
+    <div className="grid gap-4 p-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <TrendingFlavorsCard flavors={flavors} />
       <SuggestedCombosCard />
     </div>

@@ -1,55 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { Button, Card, CardContent, CardHeader, StatusBadge } from "@/components/shared-kit/controls";
 import { useDemo, type DemoTab } from "./demo-context";
-import { DemoSidebar } from "./demo-sidebar";
+import { SHOP_NAME } from "./mock-data";
 import { FlavorsTab } from "./tabs/flavors-tab";
 import { InventoryTab } from "./tabs/inventory-tab";
 import { OrdersTab } from "./tabs/orders-tab";
 import { OverviewTab } from "./tabs/overview-tab";
 
-const TITLES: Record<DemoTab, string> = {
-  overview: "Overview",
-  orders: "Orders",
-  inventory: "Inventory",
-  flavors: "Flavor Lab",
-};
+const TABS: { id: DemoTab; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "orders", label: "Orders" },
+  { id: "inventory", label: "Inventory" },
+  { id: "flavors", label: "Flavor Lab" },
+];
 
-export function DemoShell({ compact }: { compact?: boolean }) {
-  const { tab } = useDemo();
+export function DemoShell() {
+  const { tab, setTab } = useDemo();
   return (
-    <div
-      className={cn(
-        "flex w-full bg-sand-deep",
-        compact ? "h-[420px]" : "h-[640px]"
-      )}
-    >
-      <div className="hidden border-r-2 border-border md:block">
-        <DemoSidebar />
-      </div>
-      <div className="m-3 ml-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow max-md:ml-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border px-3 py-3 sm:px-5">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <h3 className="font-display text-panel-sm font-heading">{TITLES[tab]}</h3>
-            <Link
-              href="/#door"
-              className="hidden font-mono text-xs font-bold text-muted-foreground underline sm:inline"
-            >
-              Shop door
-            </Link>
-          </div>
-          <span className="rounded-base border-2 border-border bg-background px-2 py-0.5 font-mono text-xs font-bold">
-            Demo · Last 7 days
-          </span>
+    <Card className="min-w-0">
+      <CardHeader>
+        <div className="uc-between">
+          <h2>{SHOP_NAME}</h2>
+          <StatusBadge tone="muted">Fictional dashboard</StatusBadge>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
+      </CardHeader>
+      <CardContent className="grid min-w-0 gap-6">
+        <div role="group" aria-label="Dashboard demo views" className="uc-actions">
+          {TABS.map(({ id, label }) => (
+            <Button key={id} size="lg" variant={id === tab ? "default" : "neutral"} type="button" aria-pressed={id === tab} onClick={() => setTab(id)}>{label}</Button>
+          ))}
+        </div>
+        <div className="uc-between">
+          <h3>{TABS.find(({ id }) => id === tab)?.label}</h3>
+          <Link href="/#door" className="underline">Shop door</Link>
+        </div>
+        <div className="max-h-[34rem] min-w-0 overflow-auto">
           {tab === "overview" && <OverviewTab />}
           {tab === "orders" && <OrdersTab />}
           {tab === "inventory" && <InventoryTab />}
           {tab === "flavors" && <FlavorsTab />}
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

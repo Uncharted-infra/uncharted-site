@@ -21,7 +21,7 @@ function DoorOnHome({
 }) {
   const { setTab } = useDemo();
   return (
-    <div id="door">
+    <div id="door" className="scroll-mt-16">
       <Door {...door} onPlaced={() => setTab("orders")} />
     </div>
   );

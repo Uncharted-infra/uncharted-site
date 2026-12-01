@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/shared-kit/controls";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,6 @@ export function FeatureRow({
   title,
   body,
   action,
-  stage,
   reverse,
   children,
 }: {
@@ -20,7 +19,6 @@ export function FeatureRow({
   title: string;
   body: string;
   action?: React.ReactNode;
-  stage: string;
   reverse?: boolean;
   children: React.ReactNode;
 }) {
@@ -29,44 +27,21 @@ export function FeatureRow({
       id={id}
       aria-labelledby={`${id}-heading`}
       className={cn(
-        "grid scroll-mt-16 items-center gap-10 py-16 sm:py-24 lg:gap-16",
+        "grid scroll-mt-24 items-center gap-8 py-12 lg:gap-12",
         reverse ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
       )}
     >
-      <Reveal className={cn("max-w-sm", reverse && "lg:order-last")}>
-        <div className="mb-5 flex flex-wrap gap-1.5">
-          {chips.map((chip) => (
-            <Badge
-              key={chip.label}
-              variant="neutral"
-              className="gap-1 font-mono text-xs font-bold"
-            >
-              <chip.icon data-icon="inline-start" />
-              {chip.label}
-            </Badge>
+      <Reveal className={cn("grid max-w-prose justify-items-start gap-4", reverse && "lg:order-last")}>
+        <div className="uc-actions">
+          {chips.map(({ icon: Icon, label }) => (
+            <StatusBadge key={label}><Icon aria-hidden="true" size={12} />{label}</StatusBadge>
           ))}
         </div>
-        <h2
-          id={`${id}-heading`}
-          className="font-display text-page-title font-heading tracking-tight text-balance md:text-section"
-        >
-          {title}
-        </h2>
-        <p className="mt-4 text-base text-pretty">
-          {body}
-        </p>
+        <h2 id={`${id}-heading`}>{title}</h2>
+        <p>{body}</p>
         {action}
       </Reveal>
-      <Reveal delay={120} className="min-w-0">
-        <div
-          className={cn(
-            "rounded-base border-2 border-border p-4 shadow-shadow sm:p-6",
-            stage
-          )}
-        >
-          {children}
-        </div>
-      </Reveal>
+      <Reveal delay={120} className="min-w-0">{children}</Reveal>
     </section>
   );
 }

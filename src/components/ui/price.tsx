@@ -11,5 +11,5 @@ export function Price({
   cents: number;
   className?: string;
 }) {
-  return <span className={cn("font-mono text-sm font-bold tabular-nums", className)}>{formatPrice(cents)}</span>;
+  return <span className={cn("font-mono tabular-nums", className)}>{formatPrice(cents)}</span>;
 }
