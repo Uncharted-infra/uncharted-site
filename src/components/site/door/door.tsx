@@ -60,7 +60,13 @@ export function Door({
     }
     if (!customer) return reject("customer", "Enter a sample name.");
     if (!item) return reject("item", "Select an item.");
-    if (kind !== "now" && !day) return reject("day", "Select a pickup day.");
+    if (kind !== "now") {
+      if (!day) return reject("day", "Select a pickup day.");
+      const pickup = formElement.elements.namedItem("day");
+      if (pickup instanceof HTMLInputElement && pickup.valueAsNumber < Date.parse(localDate())) {
+        return reject("day", "Choose today or a later pickup day.");
+      }
+    }
     if (kind === "custom" && !note) return reject("note", "Enter details for the custom order.");
 
     const kindLabel = KINDS.find((k) => k.id === kind)?.label ?? "Now";
@@ -181,7 +187,7 @@ export function Door({
                 </div>
               )}
             </div>
-            {kind !== "now" && <Field label="Pickup day (required)" name="day" type="date" required error={fieldError("day")} />}
+            {kind !== "now" && <Field label="Pickup day (required)" name="day" type="date" min={localDate()} required error={fieldError("day")} />}
             <Textarea
               label={kind === "custom" ? "Note (required)" : "Note (optional)"}
               name="note"
