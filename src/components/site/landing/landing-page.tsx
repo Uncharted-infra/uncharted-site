@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import type { FlavorTrend } from "@/lib/data";
 import { Door } from "@/components/site/door/door";
 import { Benefits } from "./benefits";
@@ -20,9 +21,17 @@ function DoorOnHome({
   };
 }) {
   const { setTab } = useDemo();
+
+  function viewOrder() {
+    flushSync(() => setTab("orders"));
+    const selectedTab = document.getElementById("demo")?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    selectedTab?.focus({ preventScroll: true });
+    selectedTab?.scrollIntoView({ block: "center" });
+  }
+
   return (
     <div id="door" className="scroll-mt-16">
-      <Door {...door} onPlaced={() => setTab("orders")} />
+      <Door {...door} onPlaced={() => setTab("orders")} onViewOrder={viewOrder} />
     </div>
   );
 }

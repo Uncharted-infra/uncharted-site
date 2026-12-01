@@ -33,11 +33,13 @@ export function Door({
   hours,
   menu,
   onPlaced,
+  onViewOrder,
 }: {
   name: string;
   hours: Record<string, string>;
   menu: Item[];
   onPlaced: () => void;
+  onViewOrder: () => void;
 }) {
   const [kind, setKind] = useState<Kind>("now");
   const [placed, setPlaced] = useState<string | null>(null);
@@ -101,7 +103,7 @@ export function Door({
         <Button
           type="button"
           size="lg"
-          onClick={() => document.getElementById("demo")?.scrollIntoView({ block: "start" })}
+          onClick={onViewOrder}
         >
           See it in Orders
         </Button>
