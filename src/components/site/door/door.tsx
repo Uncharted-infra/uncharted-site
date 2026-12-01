@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Alert, Button, Card, CardContent, Field, Price, RadioGroup, Select, Separator, StatusBadge, Textarea, formatPrice } from "@/components/shared-kit/controls";
 import type { OrderKind } from "@/components/site/landing/demo/mock-data";
 import { saveDoorOrder } from "./orders";
+import { localDate } from "./pickup-date";
 
 type Item = { id: string; name: string; priceCents: number; description: string };
 type Kind = "now" | "preorder" | "custom";
@@ -26,15 +27,6 @@ const DAY_LABEL: Record<(typeof DAYS)[number], string> = {
   sat: "Sat",
   sun: "Sun",
 };
-
-function pickupLabel(kind: Kind, day: string) {
-  if (kind === "now" || !day) return "Today";
-  const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
-}
 
 export function Door({
   name,
@@ -77,7 +69,7 @@ export function Door({
       saved = saveDoorOrder({
         customer,
         items: note ? `${item.name} · ${note}` : item.name,
-        pickup: pickupLabel(kind, day),
+        pickup: kind === "now" ? localDate() : day,
         kind: kindLabel,
       });
     } catch {

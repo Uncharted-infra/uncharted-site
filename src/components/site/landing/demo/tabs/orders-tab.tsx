@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { readDoorOrders } from "@/components/site/door/orders";
+import { formatPickupDate } from "@/components/site/door/pickup-date";
 import { OrdersTable } from "../cards";
 import { orders, type Order } from "../mock-data";
 import { StatusBadge } from "@/components/shared-kit/controls";
@@ -22,7 +23,7 @@ export function OrdersTab() {
         <StatusBadge tone="muted">Today · {38 + extra.length} orders</StatusBadge>
         <StatusBadge tone="attention">{3 + extra.length} preparing</StatusBadge>
       </div>
-      <OrdersTable rows={[...extra, ...orders]} />
+      <OrdersTable rows={[...extra.map((order) => ({ ...order, pickup: formatPickupDate(order.pickup) })), ...orders]} />
     </div>
   );
 }
