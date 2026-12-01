@@ -21,6 +21,20 @@ test("singular, plural and inflected queries match the same FAQ topics", () => {
   assert.match(answer("When should I reorder from my suppliers?"), /When something is running low/);
 });
 
+test("distinctive topics beat generic context regardless of how many context words match", () => {
+  assert.equal(answer("How can customers pay for pickup?"), PICKUP_PAYMENT_ANSWER);
+  assert.match(answer("Do you deliver orders?"), /Delivery options come later/);
+  assert.match(answer("Is my shop eligible?"), /Uncharted is built for independent sweet shops/);
+  assert.match(answer("Can I order more stock when it's low?"), /When something is running low/);
+  assert.match(answer("Can I add a location to my account?"), /Multiple locations are on the roadmap/);
+  assert.match(answer("Do you deliver customer pickup orders?"), /Delivery options come later/);
+});
+
+test("generic matches can answer on their own, but ambiguous ties do not use topic order", () => {
+  assert.match(answer("Where can customers place pickup orders?"), /Customers order from your Uncharted storefront/);
+  assert.equal(answer("Delivery and pricing"), FALLBACK);
+});
+
 test("preset questions return the exact answer for the current page", () => {
   const question = "What does it cost?";
   const home = [{ q: question, a: "Early shops keep their terms." }];

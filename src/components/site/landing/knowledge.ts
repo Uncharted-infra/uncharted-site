@@ -14,8 +14,8 @@ export const ENTRIES: Entry[] = [
     answer: PICKUP_PAYMENT_ANSWER,
   },
   {
-    keywords: ["team", "staff", "employee", "manager", "role", "account"],
-    context: ["owner"],
+    keywords: ["team", "staff", "employee", "manager", "role"],
+    context: ["owner", "account"],
     answer: TEAM_ROLES_ANSWER,
   },
   {
@@ -34,7 +34,8 @@ export const ENTRIES: Entry[] = [
       "You don't need an existing website. Your Uncharted storefront comes with your menu, hours, and pickup details built in.",
   },
   {
-    keywords: ["inventory", "stock", "ingredient", "ingredients", "track", "tracking", "supplies"],
+    keywords: ["inventory", "ingredient", "ingredients", "track", "tracking", "supplies"],
+    context: ["stock"],
     answer:
       "Every sale decrements the ingredients behind it. Uncharted keeps a live count of what's on hand and how many days each ingredient has left.",
   },
@@ -49,7 +50,7 @@ export const ENTRIES: Entry[] = [
       "Flavor trends are anonymous, aggregated demand across every shop on Uncharted. You see what's climbing before it's obvious — and get ideas for your next special.",
   },
   {
-    keywords: ["privacy", "private", "data", "see", "competitor", "competitors", "other", "shops", "anonymous", "numbers", "safe"],
+    keywords: ["privacy", "private", "data", "see", "competitor", "competitors", "other", "anonymous", "numbers", "safe"],
     answer:
       "Your numbers stay yours. Network trends are anonymous and aggregated — no shop ever sees another shop's sales, items, or customers.",
   },
@@ -59,8 +60,8 @@ export const ENTRIES: Entry[] = [
       "You can start with Uncharted's ordering today. POS integrations — Square, Toast, and friends — are on the roadmap, so tell us what you use when you sign up.",
   },
   {
-    keywords: ["pickup", "order", "checkout", "cart", "buy"],
-    context: ["customer"],
+    keywords: ["checkout", "cart", "buy"],
+    context: ["customer", "order", "pickup"],
     answer:
       "Customers order from your Uncharted storefront and pick up at your counter. You see every order, its status, and its pickup time in the dashboard.",
   },
@@ -80,7 +81,8 @@ export const ENTRIES: Entry[] = [
       "Email hello@uncharted.sh and a human replies. We're small and we read everything.",
   },
   {
-    keywords: ["bakery", "bakeries", "ice", "cream", "scoop", "candy", "chocolate", "chocolatier", "donut", "donuts", "patisserie", "cake", "cakes", "cookie", "cookies", "type", "kind", "shop", "shops"],
+    keywords: ["eligible", "eligibility", "bakery", "bakeries", "ice", "cream", "scoop", "candy", "chocolate", "chocolatier", "donut", "donuts", "patisserie", "cake", "cakes", "cookie", "cookies", "type", "kind"],
+    context: ["shop"],
     answer:
       "Uncharted is built for independent sweet shops: bakeries, scoop shops, candy makers, patisseries, chocolatiers, donut shops — if it has sugar and a counter, it fits.",
   },
@@ -127,21 +129,26 @@ export function answer(question: string, presets: readonly FaqItem[] = []): stri
   const words = new Set(tokens.filter((word) => !STOPWORDS.has(word)).map(stem));
   const phrase = ` ${tokens.map(stem).join(" ")} `;
   let best = FALLBACK;
-  let bestScore = 0;
+  let bestDistinctive = 0;
+  let bestContext = 0;
   for (const topic of TOPICS) {
-    let score = 0;
+    let distinctive = 0;
     for (const keyword of topic.keywords) {
-      if (words.has(keyword)) score += 3;
+      if (words.has(keyword)) distinctive += 1;
       else if (keyword.includes(" ") && phrase.includes(` ${keyword} `)) {
-        score += 3 * keyword.split(" ").length;
+        distinctive += keyword.split(" ").length;
       }
     }
+    let context = 0;
     for (const word of topic.context) {
-      if (words.has(word)) score += 1;
+      if (words.has(word)) context += 1;
     }
-    if (score > bestScore) {
+    if (distinctive > bestDistinctive || (distinctive === bestDistinctive && context > bestContext)) {
       best = topic.answer;
-      bestScore = score;
+      bestDistinctive = distinctive;
+      bestContext = context;
+    } else if (distinctive === bestDistinctive && context === bestContext) {
+      best = FALLBACK;
     }
   }
   return best;
