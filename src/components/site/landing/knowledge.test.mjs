@@ -12,6 +12,15 @@ test("topic words outrank context and match whole words", () => {
   assert.equal(answer("hardware"), FALLBACK);
 });
 
+test("singular, plural and inflected queries match the same FAQ topics", () => {
+  assert.match(answer("Can customers place an order?"), /Customers order from your Uncharted storefront/);
+  assert.match(answer("Can customers place orders?"), /Customers order from your Uncharted storefront/);
+  assert.match(answer("Are there fees?"), /free while/);
+  assert.equal(answer("Do you accept credit cards?"), PICKUP_PAYMENT_ANSWER);
+  assert.equal(answer("Which payments do you accept?"), PICKUP_PAYMENT_ANSWER);
+  assert.match(answer("When should I reorder from my suppliers?"), /When something is running low/);
+});
+
 test("preset questions return the exact answer for the current page", () => {
   const question = "What does it cost?";
   const home = [{ q: question, a: "Early shops keep their terms." }];
