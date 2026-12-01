@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Alert, Button, Card, CardContent, Field } from "@/components/shared-kit/controls";
-import { answer } from "./knowledge";
+import { answer, type FaqItem } from "./knowledge";
 
-export function AskUncharted() {
+export function AskUncharted({ presets }: { presets: readonly FaqItem[] }) {
   const [input, setInput] = useState("");
   const [shown, setShown] = useState("");
 
@@ -16,7 +16,7 @@ export function AskUncharted() {
           onSubmit={(e) => {
             e.preventDefault();
             const q = input.trim();
-            if (q) setShown(answer(q));
+            if (q) setShown(answer(q, presets));
           }}
         >
           <Field

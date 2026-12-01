@@ -6,9 +6,9 @@ import {
 } from "@/components/shared-kit/controls";
 import { Reveal } from "@/components/site/reveal";
 import { AskUncharted } from "./ask-uncharted";
-import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER } from "./knowledge";
+import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER, type FaqItem } from "./knowledge";
 
-export type FaqItem = { q: string; a: string };
+export type { FaqItem } from "./knowledge";
 
 const FAQS: FaqItem[] = [
   {
@@ -76,7 +76,7 @@ export function Faq({
               </AccordionItem>
             ))}
           </Accordion>
-          <AskUncharted />
+          <AskUncharted presets={items} />
         </Reveal>
       </div>
     </section>
