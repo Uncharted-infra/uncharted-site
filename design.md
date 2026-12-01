@@ -112,7 +112,7 @@ Touch layouts use at least 44px targets (`lg`, `icon-lg`, or a responsive min-he
 | --- | --- | --- |
 | Rest | Base variant | Action available |
 | Hover | Existing default/neutral translate `+4,+4px`, shadow removed | Pointer only; no layout reflow |
-| Pressed | Same depressed endpoint, no extra scale | Pointer and keyboard activation |
+| Pressed | Same depressed endpoint with a distinct 2px inset black rim; no extra scale | Pointer and keyboard activation |
 | Focus-visible | Separate 2px ring/2px offset | Remains visible against red, blue, white and sand |
 | Disabled | Deep sand, black label, dashed 2px border, no shadow; no global opacity wash | Native disabled; contextual reason outside the button when needed |
 | Loading | Width stable, 16px indicator + action-specific “Saving…” or “Sending…” | `aria-busy`; prevent duplicate submissions; completion/error announced |
@@ -129,7 +129,7 @@ States: rest; focus-visible ring; invalid with an error icon + specific correcti
 
 ### Primitive inventory and behavior contract
 
-The Figma file already includes Button, Badge, Price, Separator, Card, Input, Accordion, Table, Marquee, icons, Label, Checkbox, Radio, Switch, Avatar, Textarea, Progress, Skeleton, menus/select, tabs, Dialog, Popover, Tooltip, Alert and Toast. Many are not yet present as code in both repositories. Existing canvas presence is not evidence of implementation.
+The Figma file already includes Button, Badge, Price, Separator, Card, Input, Accordion, Table, Marquee, icons, Label, Checkbox, Radio, Switch, Avatar, Textarea, Progress, Skeleton, menus/select, tabs, Dialog, Popover, Tooltip, Alert and Toast. The code-first gallery now exposes these recipes in both repositories; Figma canvas presence alone is not the implementation source.
 
 | Component | Shared visual / interaction contract |
 | --- | --- |
@@ -148,6 +148,31 @@ The Figma file already includes Button, Badge, Price, Separator, Card, Input, Ac
 | Skeleton / progress | Match the coming content; expose loading once, not each skeleton to assistive technology; no endless fake percentage |
 | Empty state | What is absent, why when known, one useful next action; distinguish “no records” from “no permission” and “failed to load” |
 | Marquee | Decorative/trend content only; duplicate tracks hidden from screen readers; pause control for persistent movement and static reduced-motion fallback |
+
+### Controlled Tabs and modal Sheet/Drawer
+
+`Tabs` retains uncontrolled `defaultValue` and adds controlled `value` / `onValueChange`, an accessible `label`, optional `className`, and per-tab `disabled`. An external control can update the selected panel without replacing tabs with Buttons. Do not switch between controlled and uncontrolled modes during a component's lifetime. Base UI intentionally keeps disabled tabs arrow-focusable for discoverability, but click/Space cannot activate them; retain this primitive behavior rather than writing a competing keyboard handler.
+
+```tsx
+const [tab, setTab] = useState("overview");
+<Tabs value={tab} onValueChange={setTab} label="Dashboard preview" tabs={[
+  { value: "overview", label: "Overview", content: <Overview /> },
+  { value: "orders", label: "Orders", content: <Orders /> },
+]} />
+```
+
+`Sheet` uses Base UI Dialog semantics with `side="left" | "right" | "bottom"` (right by default). `Drawer` has the same API and defaults to bottom. Dialog and panel close controls are always at least 44px tall; icon closes are 44px square, including portal-rendered controls outside the gallery root. Both accept `title`, `description`, `children`, optional `footer`, a `triggerLabel` or custom `trigger`, and controlled `open/onOpenChange` or uncontrolled `defaultOpen`. They provide a visible Close panel control, focus trap, background scroll lock, Escape/backdrop dismissal, focus restoration and reduced-motion fallback. These are modal panels, not swipe-to-dismiss gesture components.
+
+```tsx
+const [menuOpen, setMenuOpen] = useState(false);
+<Sheet side="left" title="Navigation" description="Your workspace"
+  triggerLabel="Open menu" open={menuOpen} onOpenChange={setMenuOpen}>
+  <a href="/dashboard" onClick={() => setMenuOpen(false)}>Overview</a>
+</Sheet>
+<Drawer triggerLabel="Order actions" title="Order actions" description="Review before changing an order">
+  <OrderActions />
+</Drawer>
+```
 
 ## 4. Product building blocks
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Dialog, NavigationItem, Separator } from "@/components/shared-kit/controls";
+import { Button, Drawer, NavigationItem, Separator } from "@/components/shared-kit/controls";
 import { buttonVariants } from "@/components/ui/button";
 
 const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
@@ -26,9 +26,13 @@ export function Nav() {
         <nav aria-label="Primary" className="hidden flex-1 gap-2 sm:flex">{links}</nav>
         <a href={`${mapOrigin}/login`} className={buttonVariants({ size: "lg" })}>Log in</a>
         <div className="sm:hidden">
-          <Dialog triggerLabel="Menu" title="Site navigation" description="Find a page on Uncharted.">
+          <Drawer
+            trigger={<Button type="button" variant="neutral" className="min-h-11">Menu</Button>}
+            title="Site navigation"
+            description="Find a page on Uncharted."
+          >
             <nav aria-label="Primary" className="grid gap-2">{links}</nav>
-          </Dialog>
+          </Drawer>
         </div>
       </div>
       <Separator />

@@ -23,11 +23,11 @@ export { Separator } from "@/components/ui/separator";
 export { Label } from "@/components/ui/label";
 export { default as Marquee } from "@/components/ui/marquee";
 
-export function Field({ label, help, error, id, ...props }: React.ComponentProps<typeof Input> & { label: string; help?: string; error?: string }) {
+export function Field({ label, help, error, id, required, ...props }: React.ComponentProps<typeof Input> & { label: string; help?: string; error?: string }) {
   const generatedId = React.useId();
   const fieldId = id ?? generatedId;
   const hint = error ?? help;
-  return <div className="uc-field"><label htmlFor={fieldId}>{label}</label><Input {...props} id={fieldId} aria-invalid={!!error || undefined} aria-describedby={hint ? `${fieldId}-hint` : undefined} />{hint && <p id={`${fieldId}-hint`} className={error ? "uc-error" : "uc-help"}>{error && <span aria-hidden="true">! </span>}{hint}</p>}</div>;
+  return <div className="uc-field"><label htmlFor={fieldId}>{label}{required && <span className="uc-help"> (required)</span>}</label><Input {...props} id={fieldId} required={required} aria-invalid={!!error || undefined} aria-describedby={hint ? `${fieldId}-hint` : undefined} />{hint && <p id={`${fieldId}-hint`} className={error ? "uc-error" : "uc-help"}>{error && <span aria-hidden="true">! </span>}{hint}</p>}</div>;
 }
 
 export function Textarea({ label, help, error, id, className, ...props }: React.ComponentProps<"textarea"> & { label: string; help?: string; error?: string }) {
@@ -90,12 +90,78 @@ export function NavigationItem({ children, href, current = false, icon, count }:
   return <a className="uc-nav-item" href={href} aria-current={current ? "page" : undefined}>{icon}<span>{children}</span>{count !== undefined && <span className="uc-nav-count">{count}</span>}</a>;
 }
 
-export function Tabs({ tabs, defaultValue }: { tabs: { value: string; label: string; content: React.ReactNode }[]; defaultValue?: string }) {
-  return <TabsPrimitive.Root defaultValue={defaultValue ?? tabs[0]?.value}><TabsPrimitive.List className="uc-tabs-list" aria-label="Section">{tabs.map(tab => <TabsPrimitive.Tab key={tab.value} className="uc-tab" value={tab.value}>{tab.label}</TabsPrimitive.Tab>)}</TabsPrimitive.List>{tabs.map(tab => <TabsPrimitive.Panel key={tab.value} className="uc-tab-panel" value={tab.value}>{tab.content}</TabsPrimitive.Panel>)}</TabsPrimitive.Root>;
+export type TabsProps<Value extends string = string> = {
+  tabs: { value: Value; label: string; content: React.ReactNode; disabled?: boolean }[];
+  value?: Value;
+  defaultValue?: Value;
+  onValueChange?: (value: Value) => void;
+  label?: string;
+  className?: string;
+};
+
+export function Tabs<Value extends string = string>({ tabs, value, defaultValue, onValueChange, label = "Section", className }: TabsProps<Value>) {
+  return (
+    <TabsPrimitive.Root
+      className={className}
+      value={value}
+      defaultValue={defaultValue ?? tabs.find(tab => !tab.disabled)?.value}
+      onValueChange={next => {
+        const selected = tabs.find(tab => tab.value === next && !tab.disabled);
+        if (selected) onValueChange?.(selected.value);
+      }}
+    >
+      <TabsPrimitive.List className="uc-tabs-list" aria-label={label}>
+        {tabs.map(tab => <TabsPrimitive.Tab key={tab.value} className="uc-tab" value={tab.value} disabled={tab.disabled}>{tab.label}</TabsPrimitive.Tab>)}
+      </TabsPrimitive.List>
+      {tabs.map(tab => <TabsPrimitive.Panel key={tab.value} className="uc-tab-panel" value={tab.value}>{tab.content}</TabsPrimitive.Panel>)}
+    </TabsPrimitive.Root>
+  );
 }
 
 export function Dialog({ triggerLabel, title, description, children }: { triggerLabel: string; title: string; description: string; children: React.ReactNode }) {
-  return <DialogPrimitive.Root><DialogPrimitive.Trigger className={buttonVariants({ variant: "neutral" })}>{triggerLabel}</DialogPrimitive.Trigger><DialogPrimitive.Portal><DialogPrimitive.Backdrop className="uc-backdrop" /><DialogPrimitive.Popup className="uc-dialog"><div className="uc-between"><DialogPrimitive.Title className="uc-panel-title">{title}</DialogPrimitive.Title><DialogPrimitive.Close className={buttonVariants({ variant: "neutral", size: "icon" })} aria-label="Close dialog"><X size={16} /></DialogPrimitive.Close></div><DialogPrimitive.Description className="uc-help">{description}</DialogPrimitive.Description>{children}<DialogPrimitive.Close className={buttonVariants({ variant: "neutral" })}>Close</DialogPrimitive.Close></DialogPrimitive.Popup></DialogPrimitive.Portal></DialogPrimitive.Root>;
+  return <DialogPrimitive.Root><DialogPrimitive.Trigger className={buttonVariants({ variant: "neutral" })}>{triggerLabel}</DialogPrimitive.Trigger><DialogPrimitive.Portal><DialogPrimitive.Backdrop className="uc-backdrop" /><DialogPrimitive.Popup className="uc-dialog"><div className="uc-between"><DialogPrimitive.Title className="uc-panel-title">{title}</DialogPrimitive.Title><DialogPrimitive.Close className={buttonVariants({ variant: "neutral", size: "icon-lg" })} aria-label="Close dialog"><X size={16} /></DialogPrimitive.Close></div><DialogPrimitive.Description className="uc-help">{description}</DialogPrimitive.Description>{children}<DialogPrimitive.Close className={buttonVariants({ variant: "neutral", size: "lg" })}>Close</DialogPrimitive.Close></DialogPrimitive.Popup></DialogPrimitive.Portal></DialogPrimitive.Root>;
+}
+
+export type SheetProps = {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+  triggerLabel?: string;
+  trigger?: React.ReactElement;
+  side?: "left" | "right" | "bottom";
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  footer?: React.ReactNode;
+};
+
+/** Modal side panel with Base UI focus trapping, scroll locking and dismissal. */
+export function Sheet({ title, description, children, triggerLabel, trigger, side = "right", open, defaultOpen, onOpenChange, footer }: SheetProps) {
+  return (
+    <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      {trigger ? <DialogPrimitive.Trigger render={trigger} /> : triggerLabel ? <DialogPrimitive.Trigger className={buttonVariants({ variant: "neutral" })}>{triggerLabel}</DialogPrimitive.Trigger> : null}
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Backdrop className="uc-backdrop" />
+        <DialogPrimitive.Popup className={`uc-sheet uc-sheet-${side}`}>
+          <header className="uc-between">
+            <DialogPrimitive.Title className="uc-panel-title">{title}</DialogPrimitive.Title>
+            <DialogPrimitive.Close className={buttonVariants({ variant: "neutral", size: "icon-lg" })} aria-label="Close panel"><X size={16} /></DialogPrimitive.Close>
+          </header>
+          <DialogPrimitive.Description className="uc-help">{description}</DialogPrimitive.Description>
+          <div className="uc-sheet-body">{children}</div>
+          <footer className="uc-actions">
+            {footer}
+            <DialogPrimitive.Close className={buttonVariants({ variant: "neutral" })}>Close panel</DialogPrimitive.Close>
+          </footer>
+        </DialogPrimitive.Popup>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}
+
+/** Bottom-sheet default; the same modal semantics and public API as Sheet. */
+export function Drawer({ side = "bottom", ...props }: SheetProps) {
+  return <Sheet {...props} side={side} />;
 }
 
 export function DropdownMenu({ label, items, onSelect }: { label: string; items: string[]; onSelect: (item: string) => void }) {
