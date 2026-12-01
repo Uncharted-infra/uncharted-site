@@ -1,6 +1,20 @@
 export type Entry = { keywords: string[]; answer: string };
 
+export const PICKUP_PAYMENT_ANSWER =
+  "Pay at pickup is the default. Shops can also turn on optional online payments through Stripe-hosted checkout.";
+
+export const TEAM_ROLES_ANSWER =
+  "Owner, manager, and staff roles are included, so each person can access the tools they need.";
+
 export const ENTRIES: Entry[] = [
+  {
+    keywords: ["payment", "payments", "stripe", "payout", "payouts", "card", "money", "deposit", "paid"],
+    answer: PICKUP_PAYMENT_ANSWER,
+  },
+  {
+    keywords: ["team", "staff", "employee", "manager", "owner", "roles", "accounts"],
+    answer: TEAM_ROLES_ANSWER,
+  },
   {
     keywords: ["price", "pricing", "cost", "free", "pay", "expensive", "subscription", "fee", "charge", "much"],
     answer:
@@ -42,11 +56,6 @@ export const ENTRIES: Entry[] = [
       "You can start with Uncharted's ordering today. POS integrations — Square, Toast, and friends — are on the roadmap, so tell us what you use when you sign up.",
   },
   {
-    keywords: ["payment", "payments", "stripe", "payout", "payouts", "card", "money", "deposit", "paid"],
-    answer:
-      "Stripe-backed payouts are planned so sales land in your bank without extra bookkeeping. It's on the roadmap — no date to promise yet.",
-  },
-  {
     keywords: ["pickup", "ordering", "checkout", "cart", "customer", "customers", "buy"],
     answer:
       "Customers order from your Uncharted storefront and pick up at your counter. You see every order, its status, and its pickup time in the dashboard.",
@@ -57,9 +66,9 @@ export const ENTRIES: Entry[] = [
       "Uncharted is pickup-first — that's where margins are best for independent shops. Delivery options come later.",
   },
   {
-    keywords: ["locations", "location", "team", "staff", "employees", "multiple", "accounts", "second"],
+    keywords: ["locations", "location", "multiple", "second"],
     answer:
-      "Multiple locations and staff accounts are on the roadmap. Tell us your setup when you sign up — it helps us prioritize.",
+      "Multiple locations are on the roadmap. Tell us your setup when you sign up — it helps us prioritize.",
   },
   {
     keywords: ["support", "contact", "help", "email", "question", "talk", "human", "someone"],
@@ -83,9 +92,11 @@ const STOPWORDS = new Set([
 ]);
 
 export function answer(question: string): string {
-  const words = question
-    .toLowerCase()
-    .replace(/[^\w\s]/g, " ")
+  const normalized = question.toLowerCase().replace(/[^\w\s]/g, " ");
+  if (/\b(?:pay(?:ing)? online|online pay|pay at pickup)\b/.test(normalized)) {
+    return PICKUP_PAYMENT_ANSWER;
+  }
+  const words = normalized
     .split(/\s+/)
     .filter((w) => w && !STOPWORDS.has(w));
 

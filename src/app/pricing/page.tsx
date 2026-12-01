@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { CompactCta } from "@/components/site/landing/compact-cta";
 import { Faq, type FaqItem } from "@/components/site/landing/faq";
+import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER } from "@/components/site/landing/knowledge";
 import { Badge, Card, CardContent, CardHeader, Price } from "@/components/shared-kit/controls";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -16,6 +17,8 @@ const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 const INCLUDED = [
   "Storefront with your menu, hours, and pickup details",
   "Orders dashboard with pickup times",
+  "Pay at pickup by default, with optional online payments through Stripe-hosted checkout",
+  "Owner, manager, and staff roles",
   "Inventory tracking and reorder alerts",
   "Flavor Lab trends from across the network",
   "A human on email at hello@uncharted.sh",
@@ -36,7 +39,7 @@ const PROMISES = [
   },
 ];
 
-const ROADMAP = ["POS integrations", "Stripe payouts", "Multiple locations", "Staff accounts"];
+const ROADMAP = ["POS integrations", "Multiple locations"];
 
 const PRICING_FAQS: FaqItem[] = [
   {
@@ -58,6 +61,14 @@ const PRICING_FAQS: FaqItem[] = [
   {
     q: "Can I use my own POS?",
     a: "You can start with Uncharted's ordering today. POS integrations are on the roadmap — tell us what you use when you sign up.",
+  },
+  {
+    q: "How can customers pay?",
+    a: PICKUP_PAYMENT_ANSWER,
+  },
+  {
+    q: "Can my team use Uncharted?",
+    a: TEAM_ROLES_ANSWER,
   },
 ];
 

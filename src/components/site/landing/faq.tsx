@@ -6,6 +6,7 @@ import {
 } from "@/components/shared-kit/controls";
 import { Reveal } from "@/components/site/reveal";
 import { AskUncharted } from "./ask-uncharted";
+import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER } from "./knowledge";
 
 export type FaqItem = { q: string; a: string };
 
@@ -33,6 +34,14 @@ const FAQS: FaqItem[] = [
   {
     q: "Can I use my own POS?",
     a: "You can start with Uncharted's ordering today. POS integrations are on the roadmap — tell us what you use when you sign up.",
+  },
+  {
+    q: "How can customers pay?",
+    a: PICKUP_PAYMENT_ANSWER,
+  },
+  {
+    q: "Can my team use Uncharted?",
+    a: TEAM_ROLES_ANSWER,
   },
 ];
 
