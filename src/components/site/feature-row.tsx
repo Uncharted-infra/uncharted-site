@@ -30,7 +30,7 @@ export function FeatureRow({
       aria-labelledby={`${id}-heading`}
       className={cn(
         "grid scroll-mt-16 items-center gap-10 py-16 sm:py-24 lg:gap-16",
-        reverse ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1fr_2fr]"
+        reverse ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
       )}
     >
       <Reveal className={cn("max-w-sm", reverse && "lg:order-last")}>
@@ -39,7 +39,7 @@ export function FeatureRow({
             <Badge
               key={chip.label}
               variant="neutral"
-              className="gap-1 font-mono text-[11px] font-bold"
+              className="gap-1 font-mono text-xs font-bold"
             >
               <chip.icon data-icon="inline-start" />
               {chip.label}
@@ -48,19 +48,19 @@ export function FeatureRow({
         </div>
         <h2
           id={`${id}-heading`}
-          className="font-display text-4xl leading-[1.0] font-extrabold tracking-tight text-balance sm:text-5xl"
+          className="font-display text-page-title font-heading tracking-tight text-balance md:text-section"
         >
           {title}
         </h2>
-        <p className="mt-4 text-base leading-relaxed font-medium text-muted-foreground text-pretty">
+        <p className="mt-4 text-base text-pretty">
           {body}
         </p>
         {action}
       </Reveal>
-      <Reveal delay={120}>
+      <Reveal delay={120} className="min-w-0">
         <div
           className={cn(
-            "rounded-base border-2 border-border p-6 shadow-[8px_8px_0_0_var(--border)] sm:p-10",
+            "rounded-base border-2 border-border p-4 shadow-shadow sm:p-6",
             stage
           )}
         >

@@ -5,10 +5,10 @@ const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 
 export function CompactCta() {
   return (
-    <section className="mx-auto mb-24 w-full max-w-7xl px-5 sm:mb-40 sm:px-8">
+    <section className="mx-auto mb-24 w-full site-gutter sm:mb-40">
       <Reveal>
-        <div className="rounded-base border-2 border-border bg-main px-6 py-16 text-center text-main-foreground shadow-[8px_8px_0_0_var(--border)] sm:py-24">
-          <h2 className="font-display text-5xl font-extrabold tracking-tight text-balance sm:text-7xl">
+        <div className="rounded-base border-2 border-border bg-main px-6 py-16 text-center text-main-foreground shadow-shadow sm:py-24">
+          <h2 className="font-display text-page-title font-heading tracking-tight text-balance md:text-section">
             Your shop,
             <br />
             charted.
@@ -17,7 +17,7 @@ export function CompactCta() {
             <Button
               render={<a href={`${mapOrigin}/signup`} />}
               variant="neutral"
-              className="h-11 px-5 text-base"
+              size="lg"
             >
               Sign up
             </Button>

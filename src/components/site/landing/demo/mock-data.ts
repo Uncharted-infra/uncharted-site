@@ -1,10 +1,10 @@
 export const SHOP_NAME = "Butter & Rye";
 
 export const statCards = [
-  { label: "Revenue this week", value: "$2,846", delta: "+12%" },
-  { label: "Orders", value: "214", delta: "+8%" },
-  { label: "Avg ticket", value: "$13.30", delta: "+3%" },
-  { label: "Best seller", value: "Brown butter chocolate chip", delta: "" },
+  { label: "Revenue this week", value: "$2,846", delta: "+12%", numeric: true },
+  { label: "Orders", value: "214", delta: "+8%", numeric: true },
+  { label: "Avg ticket", value: "$13.30", delta: "+3%", numeric: true },
+  { label: "Best seller", value: "Brown butter chocolate chip", delta: "", numeric: false },
 ];
 
 export const revenueByDay = [

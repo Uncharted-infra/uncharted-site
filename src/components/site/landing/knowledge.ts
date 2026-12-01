@@ -74,7 +74,7 @@ export const ENTRIES: Entry[] = [
 ];
 
 export const FALLBACK =
-  "I don't have a good answer for that yet. Sign up and tell us what you need — we're building this with owners, and the roadmap follows real questions.";
+  "No matching FAQ. Try a topic like pricing, inventory, or pickup.";
 
 const STOPWORDS = new Set([
   "a", "an", "the", "is", "it", "do", "does", "i", "my", "can", "how",

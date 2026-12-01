@@ -76,9 +76,9 @@ export default function PricingPage() {
         body="Every shop gets the full platform. We'll announce pricing before anything changes, and early shops keep their terms."
       />
 
-      <section className="mx-auto mt-16 grid w-full max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-[3fr_2fr]">
+      <section className="mx-auto mt-16 grid w-full site-gutter gap-6 lg:grid-cols-[3fr_2fr]">
         <Reveal className="h-full">
-          <div className="flex h-full flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-[8px_8px_0_0_var(--border)]">
+          <div className="flex h-full flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow">
             <div className="flex items-center justify-between border-b-2 border-border bg-main px-6 py-3 text-main-foreground">
               <span className="font-mono text-xs font-bold tracking-wide uppercase">
                 Early access
@@ -89,7 +89,7 @@ export default function PricingPage() {
             </div>
             <div className="flex flex-1 flex-col p-6 sm:p-10">
               <p className="flex items-baseline gap-2">
-                <span className="font-display text-7xl font-extrabold tracking-tight sm:text-8xl">
+                <span className="font-display text-section font-heading tracking-tight sm:text-display-xl">
                   $0
                 </span>
                 <span className="font-mono text-sm font-bold text-muted-foreground">
@@ -124,7 +124,7 @@ export default function PricingPage() {
           <Reveal delay={100}>
             <Card className="bg-blue">
               <CardHeader>
-                <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+                <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
                   The early shop promise
                 </CardTitle>
               </CardHeader>
@@ -132,7 +132,7 @@ export default function PricingPage() {
                 <ul className="flex flex-col gap-5">
                   {PROMISES.map((p) => (
                     <li key={p.title}>
-                      <p className="font-display text-lg font-extrabold">{p.title}</p>
+                      <p className="font-display text-panel-sm font-heading">{p.title}</p>
                       <p className="mt-0.5 text-sm font-medium">{p.body}</p>
                     </li>
                   ))}
@@ -143,7 +143,7 @@ export default function PricingPage() {
           <Reveal delay={200}>
             <Card className="bg-sand-deep">
               <CardHeader>
-                <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+                <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
                   On the roadmap
                 </CardTitle>
               </CardHeader>

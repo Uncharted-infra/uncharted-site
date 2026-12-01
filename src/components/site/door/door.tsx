@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CircleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Price } from "@/components/ui/price";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import type { OrderKind } from "@/components/site/landing/demo/mock-data";
 import { saveDoorOrder } from "./orders";
 
@@ -25,10 +30,6 @@ const DAY_LABEL: Record<(typeof DAYS)[number], string> = {
   sun: "Sun",
 };
 
-function money(cents: number) {
-  return `$${(cents / 100).toFixed(2)}`;
-}
-
 function pickupLabel(kind: Kind, day: string) {
   if (kind === "now" || !day) return "Today";
   const [y, m, d] = day.split("-").map(Number);
@@ -51,39 +52,70 @@ export function Door({
 }) {
   const [kind, setKind] = useState<Kind>("now");
   const [placed, setPlaced] = useState<string | null>(null);
+  const [error, setError] = useState<{ field: string; message: string } | null>(null);
+  const [saveError, setSaveError] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
+    const formElement = e.currentTarget;
+    const form = new FormData(formElement);
     const customer = String(form.get("customer") ?? "").trim();
     const itemId = String(form.get("item") ?? "");
     const note = String(form.get("note") ?? "").trim();
     const day = String(form.get("day") ?? "");
     const item = menu.find((m) => m.id === itemId);
-    if (!customer || !item) return;
-    if (kind === "custom" && !note) return;
-    if (kind !== "now" && !day) return;
+    function reject(field: string, message: string) {
+      setError({ field, message });
+      const control = formElement.elements.namedItem(field);
+      if (control instanceof HTMLElement) control.focus();
+    }
+    if (!customer) return reject("customer", "Enter a sample name.");
+    if (!item) return reject("item", "Select an item.");
+    if (kind !== "now" && !day) return reject("day", "Select a pickup day.");
+    if (kind === "custom" && !note) return reject("note", "Enter details for the custom order.");
 
     const kindLabel = KINDS.find((k) => k.id === kind)?.label ?? "Now";
-    const saved = saveDoorOrder({
-      customer,
-      items: note ? `${item.name} · ${note}` : item.name,
-      pickup: pickupLabel(kind, day),
-      kind: kindLabel,
-    });
+    let saved: ReturnType<typeof saveDoorOrder>;
+    try {
+      saved = saveDoorOrder({
+        customer,
+        items: note ? `${item.name} · ${note}` : item.name,
+        pickup: pickupLabel(kind, day),
+        kind: kindLabel,
+      });
+    } catch {
+      setSaveError(true);
+      return;
+    }
     setPlaced(saved.id);
     onPlaced();
   }
 
+  function errorProps(field: string) {
+    return error?.field === field
+      ? { "aria-invalid": true, "aria-describedby": `door-${field}-error` }
+      : {};
+  }
+
+  function fieldError(field: string) {
+    if (error?.field !== field) return null;
+    return (
+      <span id={`door-${field}-error`} role="alert" className="flex items-center gap-2 text-sm font-bold">
+        <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+        {error.message}
+      </span>
+    );
+  }
+
   if (placed) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-        <p className="font-mono text-xs font-bold tracking-wide uppercase">On the counter</p>
-        <h1 className="mt-3 font-display text-5xl font-extrabold tracking-tight">
+      <div className="site-gutter mx-auto max-w-3xl py-16">
+        <p className="font-mono text-xs font-bold tracking-wide uppercase">Demo: on the counter</p>
+        <h2 className="mt-3 font-display text-page-title font-heading tracking-tight md:text-section">
           Order {placed}
-        </h1>
-        <p className="mt-4 max-w-md text-lg font-medium text-muted-foreground">
-          {name} has it. Status is preparing.
+        </h2>
+        <p role="status" className="mt-4 max-w-prose text-base">
+          Your sample order is preparing in the demo. Nothing was sent to a real shop.
         </p>
         <Button
           type="button"
@@ -97,12 +129,12 @@ export function Door({
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1fr_1fr] lg:py-16">
+    <div className="site-gutter mx-auto grid max-w-6xl gap-12 py-12 lg:grid-cols-2 lg:py-16">
       <div>
-        <p className="font-mono text-xs font-bold tracking-wide uppercase">The shop door</p>
-        <h1 className="mt-3 font-display text-5xl font-extrabold tracking-tight">{name}</h1>
-        <p className="mt-4 max-w-sm text-base font-medium text-muted-foreground">
-          Place an order here. It shows up in the dashboard above.
+        <p className="font-mono text-xs font-bold tracking-wide uppercase">Shop door demo</p>
+        <h2 className="mt-3 font-display text-page-title font-heading tracking-tight md:text-section">{name}</h2>
+        <p className="mt-4 max-w-prose text-base">
+          Try a sample order from this fictional shop. It appears only in the demo dashboard on this device.
         </p>
         <ul className="mt-8 flex flex-col gap-1">
           {DAYS.map((day) => (
@@ -116,8 +148,8 @@ export function Door({
           {menu.map((item) => (
             <li key={item.id} className="border-t-2 border-border pt-4">
               <div className="flex items-baseline justify-between gap-4">
-                <p className="font-display text-xl font-extrabold">{item.name}</p>
-                <p className="font-mono text-sm font-bold">{money(item.priceCents)}</p>
+                <p className="font-display text-panel-sm font-heading">{item.name}</p>
+                <Price cents={item.priceCents} className="shrink-0 text-right" />
               </div>
               <p className="mt-1 text-sm font-medium text-muted-foreground">{item.description}</p>
             </li>
@@ -125,45 +157,70 @@ export function Door({
         </ul>
       </div>
 
-      <form onSubmit={onSubmit} className="flex flex-col gap-5 border-2 border-border bg-secondary-background p-5 shadow-shadow">
+      <form
+        noValidate
+        onSubmit={onSubmit}
+        onChange={(event) => {
+          const { target } = event;
+          if (
+            (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) &&
+            error?.field === target.name
+          ) {
+            setError(null);
+          }
+        }}
+        className="flex w-full min-w-0 max-w-[40rem] flex-col gap-6 rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow sm:p-6"
+      >
         <fieldset className="flex flex-col gap-2">
-          <legend className="font-mono text-xs font-bold tracking-wide uppercase">Order type</legend>
-          <div className="grid grid-cols-3 gap-2">
+          <legend className="mb-2 text-sm font-bold">Order type (required)</legend>
+          <div className="grid gap-2 sm:grid-cols-3">
             {KINDS.map((k) => (
-              <button
+              <label
                 key={k.id}
-                type="button"
-                onClick={() => setKind(k.id)}
-                className={
-                  kind === k.id
-                    ? "border-2 border-border bg-main px-2 py-3 text-main-foreground"
-                    : "border-2 border-border bg-background px-2 py-3"
-                }
+                className={cn(
+                  "flex min-h-touch-target cursor-pointer items-center gap-2 rounded-base border-2 border-border px-2 py-2",
+                  kind === k.id ? "bg-accent text-accent-foreground" : "bg-secondary-background"
+                )}
               >
-                <span className="block font-display text-lg font-extrabold">{k.label}</span>
-                <span className="mt-1 block font-mono text-[11px] font-bold">{k.hint}</span>
-              </button>
+                <input
+                  type="radio"
+                  name="kind"
+                  value={k.id}
+                  checked={kind === k.id}
+                  required
+                  onChange={() => { setKind(k.id); setError(null); }}
+                  className="size-4 shrink-0 accent-foreground"
+                />
+                <span>
+                  <span className="block text-sm font-bold">{k.label}</span>
+                  <span className="block text-xs">{k.hint}</span>
+                </span>
+              </label>
             ))}
           </div>
         </fieldset>
 
-        <label className="flex flex-col gap-2 font-mono text-xs font-bold tracking-wide uppercase">
-          Your name
-          <input
+        <div className="grid gap-2">
+          <label htmlFor="door-customer" className="text-sm font-bold">Sample name (required)</label>
+          <Input
+            id="door-customer"
             name="customer"
             required
-            autoComplete="name"
-            className="h-11 rounded-base border-2 border-border bg-background px-3 font-sans text-base font-medium"
+            autoComplete="off"
+            {...errorProps("customer")}
           />
-        </label>
+          {fieldError("customer")}
+        </div>
 
-        <label className="flex flex-col gap-2 font-mono text-xs font-bold tracking-wide uppercase">
-          Item
+        <div className="grid gap-2">
+          <label htmlFor="door-item" className="text-sm font-bold">Item (required)</label>
           <select
+            id="door-item"
             name="item"
             required
             defaultValue={menu[0]?.id}
-            className="h-11 rounded-base border-2 border-border bg-background px-3 font-sans text-base font-medium"
+            className="kit-field h-touch-target w-full md:h-10 [@media(pointer:coarse)]:h-touch-target"
+            {...errorProps("item")}
           >
             {menu.map((item) => (
               <option key={item.id} value={item.id}>
@@ -171,32 +228,43 @@ export function Door({
               </option>
             ))}
           </select>
-        </label>
+          {fieldError("item")}
+        </div>
 
         {kind !== "now" ? (
-          <label className="flex flex-col gap-2 font-mono text-xs font-bold tracking-wide uppercase">
-            Pickup day
-            <input
+          <div className="grid gap-2">
+            <label htmlFor="door-day" className="text-sm font-bold">Pickup day (required)</label>
+            <Input
+              id="door-day"
               name="day"
               type="date"
               required
-              className="h-11 rounded-base border-2 border-border bg-background px-3 font-sans text-base font-medium"
+              {...errorProps("day")}
             />
-          </label>
+            {fieldError("day")}
+          </div>
         ) : null}
 
-        <label className="flex flex-col gap-2 font-mono text-xs font-bold tracking-wide uppercase">
-          Note{kind === "custom" ? "" : " (optional)"}
-          <textarea
+        <div className="grid gap-2">
+          <label htmlFor="door-note" className="text-sm font-bold">Note {kind === "custom" ? "(required)" : "(optional)"}</label>
+          <Textarea
+            id="door-note"
             name="note"
             required={kind === "custom"}
             rows={3}
             placeholder={kind === "custom" ? "Inscription, size, flavor" : ""}
-            className="rounded-base border-2 border-border bg-background px-3 py-2 font-sans text-base font-medium"
+            {...errorProps("note")}
           />
-        </label>
+          {fieldError("note")}
+        </div>
 
-        <Button type="submit">Place order</Button>
+        {saveError && (
+          <p role="alert" className="flex items-start gap-2 text-sm font-bold">
+            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+            Could not save this sample order. Allow local storage in your browser, then try again.
+          </p>
+        )}
+        <Button type="submit">Place sample order</Button>
       </form>
     </div>
   );

@@ -67,20 +67,20 @@ export default async function ProductPage() {
         body="Storefront, orders, inventory, and flavor trends — built to work together, so every sale teaches you something."
       />
 
-      <div className="mx-auto mt-16 grid w-full max-w-7xl grid-cols-2 gap-3 px-5 sm:px-8 lg:grid-cols-4 lg:gap-4">
+      <div className="site-gutter mx-auto mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {MODULES.map((m, i) => (
           <Reveal key={m.href} delay={i * 80} className="h-full">
-            <a href={m.href} className="group block h-full">
+            <a href={m.href} className="group block h-full rounded-base no-underline">
               <Card
                 className={cn(
-                  "h-full transition-transform group-hover:translate-x-boxShadowX group-hover:translate-y-boxShadowY group-hover:shadow-none",
+                  "h-full transition-[box-shadow,translate] group-hover:shadow-none motion-safe:group-hover:translate-x-boxShadowX motion-safe:group-hover:translate-y-boxShadowY",
                   m.fill
                 )}
               >
                 <CardContent>
                   <m.icon className="size-6" strokeWidth={2.5} />
-                  <p className="mt-4 font-display text-xl font-extrabold">{m.name}</p>
-                  <p className="mt-1 text-sm font-medium opacity-80">{m.line}</p>
+                  <p className="mt-4 font-display text-panel-sm font-heading underline">{m.name}</p>
+                  <p className="mt-1 text-sm font-base">{m.line}</p>
                 </CardContent>
               </Card>
             </a>
@@ -88,7 +88,7 @@ export default async function ProductPage() {
         ))}
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto w-full site-gutter">
         <FeatureRow
           id="overview"
           chips={[
@@ -101,7 +101,7 @@ export default async function ProductPage() {
         >
           <div className="flex flex-col gap-4">
             <StatCards />
-            <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
+            <div className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <RevenueChartCard />
               <TopItemsCard />
             </div>
@@ -152,16 +152,16 @@ export default async function ProductPage() {
           body="Anonymous, aggregated demand across every shop on Uncharted. Your numbers stay yours — no shop ever sees another shop's sales."
           stage="bg-blue"
         >
-          <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <TrendingFlavorsCard flavors={flavors} />
             <SuggestedCombosCard />
           </div>
         </FeatureRow>
       </div>
 
-      <section className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section className="mx-auto w-full site-gutter py-16 sm:py-24">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+          <h2 className="font-display text-page-title font-heading tracking-tight text-balance md:text-section">
             Live in about ten minutes
           </h2>
         </Reveal>
@@ -171,8 +171,8 @@ export default async function ProductPage() {
               <Card className={cn("h-full", s.fill)}>
                 <CardContent>
                   <span className="font-mono text-sm font-bold">{s.n}</span>
-                  <p className="mt-6 font-display text-2xl font-extrabold">{s.title}</p>
-                  <p className="mt-2 font-medium opacity-80">{s.body}</p>
+                  <p className="mt-6 font-display text-panel font-heading">{s.title}</p>
+                  <p className="mt-2 font-base">{s.body}</p>
                 </CardContent>
               </Card>
             </Reveal>

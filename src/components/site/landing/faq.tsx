@@ -44,14 +44,14 @@ export function Faq({
   title?: string;
 }) {
   return (
-    <section id="faq" className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+    <section id="faq" className="mx-auto w-full site-gutter py-16 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+          <h2 className="font-display text-page-title font-heading tracking-tight text-balance md:text-section">
             {title}
           </h2>
           <p className="mt-3 max-w-xs font-medium text-muted-foreground text-pretty">
-            The short ones are here. For anything else, ask below.
+            Browse common questions or search for a product answer.
           </p>
         </Reveal>
         <Reveal delay={100} className="-mt-4">

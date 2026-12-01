@@ -36,8 +36,11 @@ export function StatCards({ compact }: { compact?: boolean }) {
       {items.map((s, i) => (
         <Card key={s.label} size="sm" className={STAT_FILLS[i % STAT_FILLS.length]}>
           <CardContent>
-            <p className="font-mono text-[11px] font-bold uppercase">{s.label}</p>
-            <p className="mt-1 truncate font-display text-2xl font-extrabold">
+            <p className="font-mono text-xs font-bold uppercase">{s.label}</p>
+            <p className={cn(
+              "mt-1 font-bold",
+              s.numeric ? "break-words font-mono text-panel-sm tabular-nums xl:text-page-title" : "text-base"
+            )}>
               {s.value}
             </p>
             {s.delta && <p className="font-mono text-xs font-bold">{s.delta}</p>}
@@ -52,7 +55,7 @@ export function RevenueChartCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
           Revenue by day
         </CardTitle>
       </CardHeader>
@@ -67,7 +70,7 @@ export function RevenueChartCard() {
                 )}
                 style={{ height: `${d.value}%` }}
               />
-              <span className="font-mono text-[11px] font-bold">{d.day}</span>
+              <span className="font-mono text-xs font-bold">{d.day}</span>
             </div>
           ))}
         </div>
@@ -80,20 +83,20 @@ export function TopItemsCard() {
   return (
     <Card className="gap-0 py-0">
       <CardHeader className="border-b-2 border-border bg-sand-deep py-3">
-        <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
           Top items
         </CardTitle>
       </CardHeader>
       <CardContent className="px-0">
-        <Table>
+        <Table scrollLabel="Sample top items">
           <TableBody>
             {topItems.map((t) => (
               <TableRow key={t.item}>
-                <TableCell className="py-2 pl-4 font-medium">{t.item}</TableCell>
-                <TableCell className="py-2 text-right font-mono text-xs font-bold">
+                <TableCell className="pl-4 font-medium">{t.item}</TableCell>
+                <TableCell className="text-right font-mono text-xs font-bold tabular-nums">
                   {t.units}
                 </TableCell>
-                <TableCell className="py-2 pr-4 text-right font-mono text-xs font-bold">
+                <TableCell className="pr-4 text-right font-mono text-xs font-bold tabular-nums">
                   {t.revenue}
                 </TableCell>
               </TableRow>
@@ -109,7 +112,7 @@ export function ReorderCard() {
   return (
     <Card className="gap-0 py-0">
       <CardHeader className="border-b-2 border-border bg-sand-deep py-3">
-        <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
           Reorder soon
         </CardTitle>
       </CardHeader>
@@ -151,38 +154,38 @@ export function InventoryTable({ rows = inventory }: { rows?: InventoryRow[] }) 
   return (
     <Card className="gap-0 py-0">
       <CardContent className="px-0">
-        <Table>
+        <Table scrollLabel="Sample inventory">
           <TableHeader>
             <TableRow className="bg-sand-deep">
-              <TableHead className="h-9 pl-4 font-mono text-[10px] font-bold uppercase">
+              <TableHead className="font-mono text-xs font-bold uppercase">
                 Ingredient
               </TableHead>
-              <TableHead className="h-9 text-right font-mono text-[10px] font-bold uppercase">
+              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
                 On hand
               </TableHead>
-              <TableHead className="h-9 text-right font-mono text-[10px] font-bold uppercase">
+              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
                 Per week
               </TableHead>
-              <TableHead className="h-9 text-right font-mono text-[10px] font-bold uppercase">
+              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
                 Days left
               </TableHead>
-              <TableHead className="h-9 pr-4" />
+              <TableHead className="pr-4" />
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.map((r) => (
               <TableRow key={r.name}>
-                <TableCell className="py-2.5 pl-4 font-medium">{r.name}</TableCell>
-                <TableCell className="py-2.5 text-right font-mono text-xs font-bold text-muted-foreground">
+                <TableCell className="pl-4 font-medium">{r.name}</TableCell>
+                <TableCell className="text-right font-mono text-xs font-bold tabular-nums text-muted-foreground">
                   {r.onHand}
                 </TableCell>
-                <TableCell className="py-2.5 text-right font-mono text-xs font-bold text-muted-foreground">
+                <TableCell className="text-right font-mono text-xs font-bold tabular-nums text-muted-foreground">
                   {r.weeklyUsage}
                 </TableCell>
-                <TableCell className="py-2.5 text-right font-mono text-xs font-bold">
+                <TableCell className="text-right font-mono text-xs font-bold tabular-nums">
                   {r.daysLeft}d
                 </TableCell>
-                <TableCell className="py-2.5 pr-4 text-right">
+                <TableCell className="pr-4 text-right">
                   {r.daysLeft <= 3 && (
                     <Badge className="font-mono font-bold">Reorder</Badge>
                   )}
@@ -206,15 +209,15 @@ export function OrdersTable({ rows = orders }: { rows?: Order[] }) {
   return (
     <Card className="gap-0 py-0">
       <CardContent className="px-0">
-        <Table>
+        <Table scrollLabel="Sample orders">
           <TableHeader>
             <TableRow className="bg-sand-deep">
-              <TableHead className="h-9 pl-4 font-mono text-[10px] font-bold uppercase">#</TableHead>
-              <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Customer</TableHead>
-              <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Type</TableHead>
-              <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Items</TableHead>
-              <TableHead className="h-9 font-mono text-[10px] font-bold uppercase">Pickup</TableHead>
-              <TableHead className="h-9 pr-4 text-right font-mono text-[10px] font-bold uppercase">
+              <TableHead className="font-mono text-xs font-bold uppercase">#</TableHead>
+              <TableHead className="font-mono text-xs font-bold uppercase">Customer</TableHead>
+              <TableHead className="font-mono text-xs font-bold uppercase">Type</TableHead>
+              <TableHead className="font-mono text-xs font-bold uppercase">Items</TableHead>
+              <TableHead className="font-mono text-xs font-bold uppercase">Pickup</TableHead>
+              <TableHead className="text-right font-mono text-xs font-bold tabular-nums uppercase">
                 Status
               </TableHead>
             </TableRow>
@@ -222,14 +225,14 @@ export function OrdersTable({ rows = orders }: { rows?: Order[] }) {
           <TableBody>
             {rows.map((o) => (
               <TableRow key={o.id}>
-                <TableCell className="py-2.5 pl-4 font-mono text-xs font-bold">{o.id}</TableCell>
-                <TableCell className="py-2.5 font-medium">{o.customer}</TableCell>
-                <TableCell className="py-2.5 font-mono text-xs font-bold">{o.kind ?? "Now"}</TableCell>
-                <TableCell className="py-2.5 text-muted-foreground">{o.items}</TableCell>
-                <TableCell className="py-2.5 font-mono text-xs font-bold text-muted-foreground">
+                <TableCell className="pl-4 font-mono text-xs font-bold">{o.id}</TableCell>
+                <TableCell className="font-medium">{o.customer}</TableCell>
+                <TableCell className="font-mono text-xs font-bold">{o.kind ?? "Now"}</TableCell>
+                <TableCell className="text-muted-foreground">{o.items}</TableCell>
+                <TableCell className="font-mono text-xs font-bold text-muted-foreground">
                   {o.pickup}
                 </TableCell>
-                <TableCell className="py-2.5 pr-4 text-right">
+                <TableCell className="pr-4 text-right">
                   <Badge className={cn("font-mono font-bold", ORDER_STATUS_STYLES[o.status])}>
                     {o.status}
                   </Badge>
@@ -247,7 +250,7 @@ export function SuggestedCombosCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-mono text-[11px] font-normal tracking-wide uppercase text-muted-foreground">
+        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase text-muted-foreground">
           Try next
         </CardTitle>
       </CardHeader>
@@ -270,7 +273,7 @@ export function TrendingFlavorsCard({ flavors }: { flavors: FlavorTrend[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+        <CardTitle className="font-mono text-xs font-bold tracking-wide uppercase">
           Trending across the network
         </CardTitle>
       </CardHeader>

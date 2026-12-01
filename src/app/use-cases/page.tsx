@@ -69,7 +69,7 @@ export default function UseCasesPage() {
 
       <section
         aria-labelledby="by-shop-heading"
-        className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24"
+        className="mx-auto w-full site-gutter py-16 sm:py-24"
       >
         <Reveal>
           <h2
@@ -84,12 +84,12 @@ export default function UseCasesPage() {
 
       <section
         aria-labelledby="by-job-heading"
-        className="mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24"
+        className="mx-auto w-full site-gutter pb-16 sm:pb-24"
       >
         <Reveal>
           <h2
             id="by-job-heading"
-            className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl"
+            className="font-display text-page-title font-heading tracking-tight text-balance md:text-section"
           >
             By the job in front of you
           </h2>
@@ -97,18 +97,18 @@ export default function UseCasesPage() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {JOBS.map((j, i) => (
             <Reveal key={j.title} delay={(i % 3) * 80} className="h-full">
-              <Link href={MODULES[j.module].href} className="group block h-full">
+              <Link href={MODULES[j.module].href} className="group block h-full rounded-base no-underline">
                 <Card
                   className={cn(
-                    "h-full transition-transform group-hover:translate-x-boxShadowX group-hover:translate-y-boxShadowY group-hover:shadow-none",
+                    "h-full transition-[box-shadow,translate] group-hover:shadow-none motion-safe:group-hover:translate-x-boxShadowX motion-safe:group-hover:translate-y-boxShadowY",
                     j.fill
                   )}
                 >
                   <CardContent className="flex h-full flex-col items-start">
                     <ModuleBadge id={j.module} />
-                    <p className="mt-5 font-display text-2xl font-extrabold">{j.title}</p>
-                    <p className="mt-2 flex-1 font-medium opacity-80">{j.body}</p>
-                    <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold">
+                    <p className="mt-5 font-display text-panel font-heading">{j.title}</p>
+                    <p className="mt-2 flex-1 font-base">{j.body}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold underline">
                       See it in Product <ArrowRight className="size-4" strokeWidth={2.5} />
                     </span>
                   </CardContent>

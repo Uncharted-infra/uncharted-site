@@ -33,7 +33,7 @@ export function DemoSidebar() {
           className={cn(
             "flex w-full items-center gap-2 rounded-base border-2 border-transparent px-3 py-2 text-left text-sm font-bold transition-colors",
             tab === item.tab
-              ? "border-border bg-main text-main-foreground shadow-shadow"
+              ? "border-border bg-accent text-accent-foreground shadow-shadow"
               : "hover:border-border hover:bg-secondary-background"
           )}
         >

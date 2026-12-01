@@ -5,7 +5,7 @@ import { HeroCopy } from "./hero-copy";
 
 function DemoFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-[8px_8px_0_0_var(--border)]">
+    <div className="overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-preview">
       {children}
     </div>
   );
@@ -13,18 +13,18 @@ function DemoFrame({ children }: { children: React.ReactNode }) {
 
 export function Hero() {
   return (
-    <section id="demo" className="relative isolate w-full overflow-x-clip pt-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="demo" className="relative isolate w-full pt-10">
+      <div className="site-gutter mx-auto">
         <HeroCopy />
       </div>
 
-      <div className="relative mx-auto mt-16 hidden w-full max-w-[1500px] px-5 sm:px-16 md:block">
+      <div className="site-gutter relative mx-auto mt-16 hidden md:block">
         <DemoFrame>
           <DemoShell />
         </DemoFrame>
       </div>
 
-      <div className="mt-12 w-[150%] pl-5 sm:pl-8 md:hidden">
+      <div className="site-gutter mx-auto mt-12 md:hidden">
         <DemoFrame>
           <DemoShell compact />
         </DemoFrame>

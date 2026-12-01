@@ -5,11 +5,11 @@ const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 export function HeroCopy() {
   return (
     <div>
-      <h1 className="max-w-2xl font-display text-5xl leading-none font-extrabold tracking-tight text-balance md:text-7xl">
+      <h1 className="max-w-2xl font-display text-hero-mobile font-heading tracking-tight text-balance md:text-hero">
         One <span className="bg-main px-2 text-main-foreground">dashboard</span>{" "}
         for your shop
       </h1>
-      <p className="mt-6 max-w-xl text-lg font-medium text-muted-foreground text-pretty">
+      <p className="mt-6 max-w-xl text-base text-pretty">
         Every order, what&apos;s left in stock, and which flavors are about to
         sell.
       </p>

@@ -98,7 +98,7 @@ export function Benefits() {
     if (showInDemo(tab)) event.preventDefault();
   };
   return (
-    <div className="mx-auto mt-12 w-full max-w-7xl px-5 sm:mt-20 sm:px-8">
+    <div className="mx-auto mt-12 w-full site-gutter sm:mt-20">
       {SECTIONS.map((s) => (
         <FeatureRow
           key={s.id}

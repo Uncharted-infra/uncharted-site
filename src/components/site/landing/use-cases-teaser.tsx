@@ -17,13 +17,13 @@ export function UseCasesTeaser() {
   return (
     <section
       aria-labelledby="use-cases-heading"
-      className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24"
+      className="mx-auto w-full site-gutter py-16 sm:py-24"
     >
       <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <div>
           <h2
             id="use-cases-heading"
-            className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl"
+            className="font-display text-page-title font-heading tracking-tight text-balance md:text-section"
           >
             Built for every kind of sweet shop
           </h2>
@@ -38,16 +38,16 @@ export function UseCasesTeaser() {
       <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
         {SHOPS.map((s, i) => (
           <Reveal key={s.label} delay={i * 60} className="h-full">
-            <Link href="/use-cases" className="group block h-full">
+            <Link href="/use-cases" className="group block h-full rounded-base no-underline">
               <Card
                 className={cn(
-                  "h-full transition-transform group-hover:translate-x-boxShadowX group-hover:translate-y-boxShadowY group-hover:shadow-none",
+                  "h-full transition-[box-shadow,translate] group-hover:shadow-none motion-safe:group-hover:translate-x-boxShadowX motion-safe:group-hover:translate-y-boxShadowY",
                   s.fill
                 )}
               >
                 <CardContent>
                   <s.icon className="size-7" strokeWidth={2.25} />
-                  <p className="mt-6 font-display text-xl font-extrabold">{s.label}</p>
+                  <p className="mt-6 font-display text-panel-sm font-heading">{s.label}</p>
                 </CardContent>
               </Card>
             </Link>

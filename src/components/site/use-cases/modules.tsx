@@ -21,7 +21,7 @@ export const MODULES: Record<ModuleId, { name: string; icon: LucideIcon; href: s
 export function ModuleBadge({ id }: { id: ModuleId }) {
   const m = MODULES[id];
   return (
-    <Badge variant="neutral" className="gap-1 font-mono text-[11px] font-bold">
+    <Badge variant="neutral" className="gap-1 font-mono text-xs font-bold">
       <m.icon data-icon="inline-start" />
       {m.name}
     </Badge>

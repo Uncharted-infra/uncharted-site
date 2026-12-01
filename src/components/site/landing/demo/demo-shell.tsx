@@ -29,18 +29,18 @@ export function DemoShell({ compact }: { compact?: boolean }) {
         <DemoSidebar />
       </div>
       <div className="m-3 ml-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow max-md:ml-3">
-        <div className="flex items-center justify-between gap-3 border-b-2 border-border px-5 py-3">
-          <div className="flex items-baseline gap-3">
-            <h3 className="font-display text-xl font-extrabold">{TITLES[tab]}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border px-3 py-3 sm:px-5">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h3 className="font-display text-panel-sm font-heading">{TITLES[tab]}</h3>
             <Link
               href="/#door"
-              className="hidden font-mono text-[11px] font-bold text-muted-foreground underline sm:inline"
+              className="hidden font-mono text-xs font-bold text-muted-foreground underline sm:inline"
             >
               Shop door
             </Link>
           </div>
           <span className="rounded-base border-2 border-border bg-background px-2 py-0.5 font-mono text-xs font-bold">
-            Last 7 days
+            Demo · Last 7 days
           </span>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">

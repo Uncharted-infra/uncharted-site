@@ -110,9 +110,9 @@ const SHOP_TYPES: ShopType[] = [
 export function ShopTypes() {
   return (
     <Tabs defaultValue={SHOP_TYPES[0].id}>
-      <TabsList className="h-auto flex-wrap justify-start gap-1">
+      <TabsList aria-label="Shop types" className="flex-wrap justify-start gap-1">
         {SHOP_TYPES.map((s) => (
-          <TabsTrigger key={s.id} value={s.id} className="px-3 py-1.5 font-bold">
+          <TabsTrigger key={s.id} value={s.id}>
             {s.label}
           </TabsTrigger>
         ))}
@@ -121,10 +121,10 @@ export function ShopTypes() {
         <TabsContent key={s.id} value={s.id} className="mt-8">
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
-              <h3 className="font-display text-4xl leading-[1.0] font-extrabold tracking-tight text-balance sm:text-5xl">
+              <h3 className="font-display text-page-title font-heading tracking-tight text-balance md:text-section">
                 {s.title}
               </h3>
-              <p className="mt-4 max-w-md text-base leading-relaxed font-medium text-muted-foreground text-pretty">
+              <p className="mt-4 max-w-md text-base text-pretty">
                 {s.body}
               </p>
               <ul className="mt-8 flex flex-col gap-5">
@@ -138,13 +138,13 @@ export function ShopTypes() {
             </div>
             <div
               className={cn(
-                "rounded-base border-2 border-border p-6 shadow-[8px_8px_0_0_var(--border)] sm:p-10",
+                "rounded-base border-2 border-border p-6 shadow-shadow sm:p-10",
                 s.stage
               )}
             >
               <div className="overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow">
-                <p className="border-b-2 border-border px-4 py-3 font-mono text-[11px] font-bold tracking-wide uppercase">
-                  A day at the counter
+                <p className="border-b-2 border-border px-4 py-3 font-mono text-xs font-bold tracking-wide uppercase">
+                  Demo: a day at the counter
                 </p>
                 <ol>
                   {s.day.map((d) => {
