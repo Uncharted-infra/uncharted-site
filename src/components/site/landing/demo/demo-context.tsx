@@ -19,11 +19,11 @@ function subscribeToInitialTab() {
 }
 
 function getInitialTab(): DemoTab {
-  return new URLSearchParams(window.location.search).get("orders") === "1" ? "orders" : "overview";
+  return "orders";
 }
 
 function getServerTab(): DemoTab {
-  return "overview";
+  return "orders";
 }
 
 export function DemoProvider({

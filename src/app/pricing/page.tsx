@@ -19,8 +19,8 @@ const INCLUDED = [
   "Orders dashboard with pickup times",
   "Pay at pickup by default, with optional online payments through Stripe-hosted checkout",
   "Owner, manager, and staff roles",
-  "Inventory tracking and reorder alerts",
-  "Flavor Lab trends from across the network",
+  "Menu import and a shareable link for your bio",
+  "Shop-assistant suggestions with visible inputs and confidence",
   "A human on email at hello@uncharted.sh",
 ];
 
@@ -52,15 +52,15 @@ const PRICING_FAQS: FaqItem[] = [
   },
   {
     q: "Is anything held back on the free plan?",
-    a: "No. Storefront, orders, inventory, and Flavor Lab are all included.",
+    a: "The pilot includes the storefront, menu import, pickup orders, and shop-assistant experience. The examples on this site use sample data; POS integrations and multiple locations are not included.",
   },
   {
     q: "Do I need a website already?",
-    a: "No. Signing up gives you a storefront with your menu, hours, and pickup details in about ten minutes.",
+    a: "No. The storefront is designed to hold your menu, hours, and pickup details behind one shareable link.",
   },
   {
     q: "Can I use my own POS?",
-    a: "You can start with Uncharted's ordering today. POS integrations are on the roadmap — tell us what you use when you sign up.",
+    a: "POS integrations are on the roadmap, not part of this pilot. Tell us what you use when you sign up.",
   },
   {
     q: "How can customers pay?",

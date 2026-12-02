@@ -26,7 +26,7 @@ export const ENTRIES: Entry[] = [
   {
     keywords: ["signup", "sign", "join", "claim", "onboard", "start", "started", "register", "long", "minutes"],
     answer:
-      "Signing up takes about ten minutes. You tell us your hours and pickup details, and your storefront is live.",
+      "Join the pilot to bring your menu, hours, and pickup details into a shareable storefront. The examples here are fictional previews, not a live shop setup.",
   },
   {
     keywords: ["website", "storefront", "menu", "site", "page", "hours", "online"],
@@ -37,27 +37,27 @@ export const ENTRIES: Entry[] = [
     keywords: ["inventory", "ingredient", "ingredients", "track", "tracking", "supplies"],
     context: ["stock"],
     answer:
-      "Every sale decrements the ingredients behind it. Uncharted keeps a live count of what's on hand and how many days each ingredient has left.",
+      "Automatic ingredient tracking is not a claim of this pilot. The landing preview focuses on menu import, pickup orders, and shop-assistant suggestions.",
   },
   {
     keywords: ["reorder", "supplier", "out", "ran", "low", "restock"],
     answer:
-      "When something is running low, Uncharted tells you what to order and when — based on how fast you're actually using it, not a fixed threshold.",
+      "When something is running low, check your actual stock before buying. This preview does not track ingredients or place supplier orders.",
   },
   {
     keywords: ["flavor", "flavors", "trend", "trends", "trending", "network", "lab", "climbing", "popular"],
     answer:
-      "Flavor trends are anonymous, aggregated demand across every shop on Uncharted. You see what's climbing before it's obvious — and get ideas for your next special.",
+      "The shop assistant uses your own menu and recent orders, not a network-wide flavor trend feed. These examples show fictional inputs, confidence, and the limits of thin history.",
   },
   {
     keywords: ["privacy", "private", "data", "see", "competitor", "competitors", "other", "anonymous", "numbers", "safe"],
     answer:
-      "Your numbers stay yours. Network trends are anonymous and aggregated — no shop ever sees another shop's sales, items, or customers.",
+      "The examples on this site are fictional. The shop-assistant preview is based on one shop’s sample menu and orders, not other sellers’ private numbers.",
   },
   {
     keywords: ["pos", "square", "toast", "clover", "integration", "integrations", "register", "system"],
     answer:
-      "You can start with Uncharted's ordering today. POS integrations — Square, Toast, and friends — are on the roadmap, so tell us what you use when you sign up.",
+      "POS integrations are on the roadmap, not part of this pilot. Tell us what you use when you sign up.",
   },
   {
     keywords: ["checkout", "cart", "buy"],
@@ -84,12 +84,12 @@ export const ENTRIES: Entry[] = [
     keywords: ["eligible", "eligibility", "bakery", "bakeries", "ice", "cream", "scoop", "candy", "chocolate", "chocolatier", "donut", "donuts", "patisserie", "cake", "cakes", "cookie", "cookies", "type", "kind"],
     context: ["shop"],
     answer:
-      "Uncharted is built for independent sweet shops: bakeries, scoop shops, candy makers, patisseries, chocolatiers, donut shops — if it has sugar and a counter, it fits.",
+      "Uncharted is built for independent sweet shops, especially scoop shops and Instagram bakers. You don’t need a physical counter to share a menu and take pickup orders.",
   },
 ];
 
 export const FALLBACK =
-  "No matching FAQ. Try a topic like pricing, inventory, or pickup.";
+  "No matching FAQ. Try a topic like pricing, the shop assistant, or pickup.";
 
 const STOPWORDS = new Set([
   "a", "an", "the", "is", "it", "do", "does", "i", "my", "can", "how",
