@@ -1,61 +1,53 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { Card, CardContent, CardHeader, StatusBadge, Tabs } from "@/components/shared-kit/controls";
 import { useDemo, type DemoTab } from "./demo-context";
-import { DemoSidebar } from "./demo-sidebar";
+import { SHOP_NAME } from "./mock-data";
 import { FlavorsTab } from "./tabs/flavors-tab";
 import { InventoryTab } from "./tabs/inventory-tab";
 import { OrdersTab } from "./tabs/orders-tab";
 import { OverviewTab } from "./tabs/overview-tab";
 
-const TITLES: Record<DemoTab, string> = {
-  overview: "Overview",
-  orders: "Orders",
-  inventory: "Inventory",
-  flavors: "Flavor Lab",
-};
+const TABS = [
+  { value: "overview", label: "Overview", Panel: OverviewTab },
+  { value: "orders", label: "Orders", Panel: OrdersTab },
+  { value: "inventory", label: "Inventory", Panel: InventoryTab },
+  { value: "flavors", label: "Flavor Lab", Panel: FlavorsTab },
+] satisfies { value: DemoTab; label: string; Panel: React.ComponentType }[];
 
-export function DemoShell({ compact }: { compact?: boolean }) {
-  const { tab } = useDemo();
+export function DemoShell() {
+  const { tab, setTab } = useDemo();
   return (
-    <div
-      className={cn(
-        "flex w-full bg-sand-deep",
-        compact ? "h-[420px]" : "h-[640px]"
-      )}
-    >
-      <div
-        className={cn(
-          "hidden border-r-2 border-border md:block",
-          "animate-in fade-in slide-in-from-top-2 duration-700 fill-mode-both [animation-delay:700ms] motion-reduce:animate-none"
-        )}
-      >
-        <DemoSidebar />
-      </div>
-      <div
-        className={cn(
-          "m-3 ml-0 flex min-w-0 flex-1 flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-shadow max-md:ml-3",
-          "animate-in fade-in slide-in-from-top-2 duration-700 fill-mode-both [animation-delay:900ms] motion-reduce:animate-none"
-        )}
-      >
-        <div className="flex items-center justify-between gap-3 border-b-2 border-border px-5 py-3">
-          <div className="flex items-baseline gap-3">
-            <h3 className="font-display text-xl font-extrabold">{TITLES[tab]}</h3>
-            <span className="hidden font-mono text-[11px] font-bold text-muted-foreground sm:inline">
-              map.uncharted.sh/dashboard
-            </span>
-          </div>
-          <span className="rounded-base border-2 border-border bg-background px-2 py-0.5 font-mono text-xs font-bold">
-            Last 7 days
-          </span>
+    <Card className="min-w-0">
+      <CardHeader>
+        <div className="uc-between">
+          <h2>{SHOP_NAME}</h2>
+          <StatusBadge tone="muted">Fictional dashboard</StatusBadge>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          {tab === "overview" && <OverviewTab />}
-          {tab === "orders" && <OrdersTab />}
-          {tab === "inventory" && <InventoryTab />}
-          {tab === "flavors" && <FlavorsTab />}
-        </div>
-      </div>
-    </div>
+      </CardHeader>
+      <CardContent className="grid min-w-0 gap-6">
+        <Tabs<DemoTab>
+          value={tab}
+          onValueChange={setTab}
+          label="Dashboard demo views"
+          tabs={TABS.map(({ value, label, Panel }) => ({
+            value,
+            label,
+            content: (
+              <div className="grid gap-6">
+                <div className="uc-between">
+                  <h3>{label}</h3>
+                  <Link href="/#door" className="underline">Shop door</Link>
+                </div>
+                <div className="max-h-[34rem] min-w-0 overflow-auto">
+                  <Panel />
+                </div>
+              </div>
+            ),
+          }))}
+        />
+      </CardContent>
+    </Card>
   );
 }

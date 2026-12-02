@@ -1,10 +1,10 @@
 export const SHOP_NAME = "Butter & Rye";
 
 export const statCards = [
-  { label: "Revenue this week", value: "$2,846", delta: "+12%" },
-  { label: "Orders", value: "214", delta: "+8%" },
-  { label: "Avg ticket", value: "$13.30", delta: "+3%" },
-  { label: "Best seller", value: "Brown butter chocolate chip", delta: "" },
+  { label: "Revenue this week", value: "$2,846", delta: "+12%", numeric: true },
+  { label: "Orders", value: "214", delta: "+8%", numeric: true },
+  { label: "Avg ticket", value: "$13.30", delta: "+3%", numeric: true },
+  { label: "Best seller", value: "Brown butter chocolate chip", delta: "", numeric: false },
 ];
 
 export const revenueByDay = [
@@ -31,23 +31,26 @@ export const reorderSoon = [
   { item: "Vanilla bean", left: "4 days" },
 ];
 
+export type OrderKind = "Now" | "Preorder" | "Custom";
+
 export type Order = {
   id: string;
   customer: string;
   items: string;
   pickup: string;
+  kind: OrderKind;
   status: "Ready" | "Preparing" | "Picked up";
 };
 
 export const orders: Order[] = [
-  { id: "#1042", customer: "Maya", items: "2× crinkle, 1× tart", pickup: "9:15 AM", status: "Ready" },
-  { id: "#1041", customer: "Jordan", items: "1× croissant box", pickup: "9:30 AM", status: "Ready" },
-  { id: "#1040", customer: "Priya", items: "6× cupcakes", pickup: "10:00 AM", status: "Preparing" },
-  { id: "#1039", customer: "Sam", items: "1× key lime pie", pickup: "10:15 AM", status: "Preparing" },
-  { id: "#1038", customer: "Alex", items: "3× cookies, 1× brownie", pickup: "10:30 AM", status: "Preparing" },
-  { id: "#1037", customer: "Nina", items: "1× birthday cake", pickup: "11:00 AM", status: "Picked up" },
-  { id: "#1036", customer: "Chris", items: "2× croissant, 1× coffee cake", pickup: "11:15 AM", status: "Picked up" },
-  { id: "#1035", customer: "Taylor", items: "4× donuts", pickup: "11:30 AM", status: "Picked up" },
+  { id: "#1042", customer: "Maya", items: "2× crinkle, 1× tart", pickup: "9:15 AM", kind: "Now", status: "Ready" },
+  { id: "#1041", customer: "Jordan", items: "1× croissant box", pickup: "9:30 AM", kind: "Now", status: "Ready" },
+  { id: "#1040", customer: "Priya", items: "6× cupcakes", pickup: "Sat", kind: "Preorder", status: "Preparing" },
+  { id: "#1039", customer: "Sam", items: "1× key lime pie", pickup: "10:15 AM", kind: "Now", status: "Preparing" },
+  { id: "#1038", customer: "Alex", items: "3× cookies, 1× brownie", pickup: "10:30 AM", kind: "Now", status: "Preparing" },
+  { id: "#1037", customer: "Nina", items: "1× birthday cake · Happy 8th", pickup: "Sun", kind: "Custom", status: "Picked up" },
+  { id: "#1036", customer: "Chris", items: "2× croissant, 1× coffee cake", pickup: "11:15 AM", kind: "Now", status: "Picked up" },
+  { id: "#1035", customer: "Taylor", items: "4× donuts", pickup: "Fri", kind: "Preorder", status: "Picked up" },
 ];
 
 export type InventoryRow = {

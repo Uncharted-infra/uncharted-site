@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FeatureRow } from "@/components/site/feature-row";
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
@@ -27,58 +28,48 @@ import {
   TrendingFlavorsCard,
 } from "@/components/site/landing/demo/cards";
 import { inventory, orders } from "@/components/site/landing/demo/mock-data";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/shared-kit/controls";
+import { buttonVariants } from "@/components/ui/button";
 import { data } from "@/lib/data";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Platform",
+  title: "Product",
   description:
     "Storefront, orders, inventory, and flavor trends for independent sweet shops — in one dashboard.",
 };
 
 const MODULES = [
-  { href: "#overview", icon: ChartColumn, name: "Overview", line: "Revenue, orders, best sellers", fill: "bg-main text-main-foreground" },
-  { href: "#orders", icon: ReceiptText, name: "Orders", line: "Every pickup, in order", fill: "bg-blue" },
-  { href: "#inventory", icon: Package, name: "Inventory", line: "Stock that counts itself", fill: "bg-secondary-background" },
-  { href: "#flavor-lab", icon: FlaskConical, name: "Flavor Lab", line: "What's climbing next", fill: "bg-sand-deep" },
+  { href: "#overview", icon: ChartColumn, name: "Overview", line: "Revenue, orders, best sellers" },
+  { href: "#orders", icon: ReceiptText, name: "Orders", line: "Every pickup, in order" },
+  { href: "#inventory", icon: Package, name: "Inventory", line: "Stock that counts itself" },
+  { href: "#flavor-lab", icon: FlaskConical, name: "Flavor Lab", line: "What's climbing next" },
 ];
 
 const STEPS = [
-  { n: "01", title: "Sign up", body: "Tell us your hours and pickup details.", fill: "bg-main text-main-foreground" },
-  { n: "02", title: "Add your menu", body: "Your storefront goes live with your menu, hours, and pickup info.", fill: "bg-blue" },
-  { n: "03", title: "Watch it chart", body: "Orders, inventory, and trends fill in as you sell.", fill: "bg-secondary-background" },
+  { n: "01", title: "Sign up", body: "Tell us your hours and pickup details." },
+  { n: "02", title: "Add your menu", body: "Your storefront goes live with your menu, hours, and pickup info." },
+  { n: "03", title: "Watch it chart", body: "Orders, inventory, and trends fill in as you sell." },
 ];
 
-export default async function PlatformPage() {
+export default async function ProductPage() {
   const flavors = await data.getFlavorTrends(6);
   return (
     <div className="flex flex-col">
       <PageHeader
-        eyebrow="The platform"
-        title={
-          <>
-            Everything your{" "}
-            <span className="bg-blue px-2">shop</span> runs on
-          </>
-        }
+        eyebrow="Product"
+        title="Everything your shop runs on"
         body="Storefront, orders, inventory, and flavor trends — built to work together, so every sale teaches you something."
       />
 
-      <div className="mx-auto mt-16 grid w-full max-w-7xl grid-cols-2 gap-3 px-5 sm:px-8 lg:grid-cols-4 lg:gap-4">
+      <div className="mx-auto mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {MODULES.map((m, i) => (
           <Reveal key={m.href} delay={i * 80} className="h-full">
-            <a href={m.href} className="group block h-full">
-              <Card
-                className={cn(
-                  "h-full transition-transform group-hover:translate-x-boxShadowX group-hover:translate-y-boxShadowY group-hover:shadow-none",
-                  m.fill
-                )}
-              >
+            <a href={m.href} className="block h-full">
+              <Card className="h-full">
                 <CardContent>
                   <m.icon className="size-6" strokeWidth={2.5} />
-                  <p className="mt-4 font-display text-xl font-extrabold">{m.name}</p>
-                  <p className="mt-1 text-sm font-medium opacity-80">{m.line}</p>
+                  <h3 className="mt-4 underline">{m.name}</h3>
+                  <p className="mt-1 text-sm font-base">{m.line}</p>
                 </CardContent>
               </Card>
             </a>
@@ -86,7 +77,7 @@ export default async function PlatformPage() {
         ))}
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto w-full">
         <FeatureRow
           id="overview"
           chips={[
@@ -95,11 +86,10 @@ export default async function PlatformPage() {
           ]}
           title="See the whole week at a glance"
           body="Revenue, orders, average ticket, and best sellers on one screen — so you know what to bake more of before the weekend."
-          stage="bg-blue"
         >
           <div className="flex flex-col gap-4">
             <StatCards />
-            <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
+            <div className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <RevenueChartCard />
               <TopItemsCard />
             </div>
@@ -116,7 +106,6 @@ export default async function PlatformPage() {
           ]}
           title="Every order, in pickup order"
           body="Customers order from your storefront and pick up at your counter. See what's ready, what's in the oven, and who's coming next."
-          stage="bg-sand-deep"
         >
           <OrdersTable rows={orders.slice(0, 6)} />
         </FeatureRow>
@@ -130,7 +119,6 @@ export default async function PlatformPage() {
           ]}
           title="Stock that counts itself"
           body="Every sale decrements the ingredients behind it. Uncharted watches how fast you use each one and tells you what to reorder, and when."
-          stage="bg-main"
         >
           <div className="flex flex-col gap-4">
             <SuggestionCard />
@@ -148,34 +136,38 @@ export default async function PlatformPage() {
           ]}
           title="Know what's next before it's obvious"
           body="Anonymous, aggregated demand across every shop on Uncharted. Your numbers stay yours — no shop ever sees another shop's sales."
-          stage="bg-blue"
         >
-          <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <TrendingFlavorsCard flavors={flavors} />
             <SuggestedCombosCard />
           </div>
         </FeatureRow>
       </div>
 
-      <section className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section className="mx-auto w-full py-16 sm:py-24">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+          <h2>
             Live in about ten minutes
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <Reveal key={s.n} delay={i * 100} className="h-full">
-              <Card className={cn("h-full", s.fill)}>
+              <Card className="h-full">
                 <CardContent>
-                  <span className="font-mono text-sm font-bold">{s.n}</span>
-                  <p className="mt-6 font-display text-2xl font-extrabold">{s.title}</p>
-                  <p className="mt-2 font-medium opacity-80">{s.body}</p>
+                  <span className="uc-eyebrow">{s.n}</span>
+                  <h3 className="mt-4">{s.title}</h3>
+                  <p className="mt-2 font-base">{s.body}</p>
                 </CardContent>
               </Card>
             </Reveal>
           ))}
         </div>
+        <Reveal delay={200}>
+          <Link href="/use-cases" className={buttonVariants({ variant: "neutral", size: "lg", className: "mt-10" })}>
+            See it for your shop
+          </Link>
+        </Reveal>
       </section>
 
       <div className="h-8 sm:h-12" />

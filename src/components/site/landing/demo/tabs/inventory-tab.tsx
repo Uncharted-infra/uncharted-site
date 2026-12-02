@@ -2,7 +2,7 @@ import { InventoryTable, SuggestionCard } from "../cards";
 
 export function InventoryTab() {
   return (
-    <div className="flex flex-col gap-4 px-5 py-5">
+    <div className="grid gap-4 p-2">
       <SuggestionCard />
       <InventoryTable />
     </div>

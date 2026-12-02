@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/shared-kit/controls";
 import { Reveal } from "@/components/site/reveal";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,6 @@ export function FeatureRow({
   title,
   body,
   action,
-  stage,
   reverse,
   children,
 }: {
@@ -20,7 +19,6 @@ export function FeatureRow({
   title: string;
   body: string;
   action?: React.ReactNode;
-  stage: string;
   reverse?: boolean;
   children: React.ReactNode;
 }) {
@@ -29,44 +27,21 @@ export function FeatureRow({
       id={id}
       aria-labelledby={`${id}-heading`}
       className={cn(
-        "grid scroll-mt-16 items-center gap-10 py-16 sm:py-24 lg:gap-16",
-        reverse ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1fr_2fr]"
+        "grid scroll-mt-24 items-center gap-8 py-12 lg:gap-12",
+        reverse ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
       )}
     >
-      <Reveal className={cn("max-w-sm", reverse && "lg:order-last")}>
-        <div className="mb-5 flex flex-wrap gap-1.5">
-          {chips.map((chip) => (
-            <Badge
-              key={chip.label}
-              variant="neutral"
-              className="gap-1 font-mono text-[11px] font-bold"
-            >
-              <chip.icon data-icon="inline-start" />
-              {chip.label}
-            </Badge>
+      <Reveal className={cn("grid max-w-prose justify-items-start gap-4", reverse && "lg:order-last")}>
+        <div className="uc-actions">
+          {chips.map(({ icon: Icon, label }) => (
+            <StatusBadge key={label}><Icon aria-hidden="true" size={12} />{label}</StatusBadge>
           ))}
         </div>
-        <h2
-          id={`${id}-heading`}
-          className="font-display text-4xl leading-[1.0] font-extrabold tracking-tight text-balance sm:text-5xl"
-        >
-          {title}
-        </h2>
-        <p className="mt-4 text-base leading-relaxed font-medium text-muted-foreground text-pretty">
-          {body}
-        </p>
+        <h2 id={`${id}-heading`}>{title}</h2>
+        <p>{body}</p>
         {action}
       </Reveal>
-      <Reveal delay={120}>
-        <div
-          className={cn(
-            "rounded-base border-2 border-border p-6 shadow-[8px_8px_0_0_var(--border)] sm:p-10",
-            stage
-          )}
-        >
-          {children}
-        </div>
-      </Reveal>
+      <Reveal delay={120} className="min-w-0">{children}</Reveal>
     </section>
   );
 }

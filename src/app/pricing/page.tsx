@@ -1,12 +1,11 @@
-import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/reveal";
 import { CompactCta } from "@/components/site/landing/compact-cta";
 import { Faq, type FaqItem } from "@/components/site/landing/faq";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER } from "@/components/site/landing/knowledge";
+import { Badge, Card, CardContent, CardHeader, Price } from "@/components/shared-kit/controls";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -18,6 +17,8 @@ const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 const INCLUDED = [
   "Storefront with your menu, hours, and pickup details",
   "Orders dashboard with pickup times",
+  "Pay at pickup by default, with optional online payments through Stripe-hosted checkout",
+  "Owner, manager, and staff roles",
   "Inventory tracking and reorder alerts",
   "Flavor Lab trends from across the network",
   "A human on email at hello@uncharted.sh",
@@ -38,7 +39,7 @@ const PROMISES = [
   },
 ];
 
-const ROADMAP = ["POS integrations", "Stripe payouts", "Multiple locations", "Staff accounts"];
+const ROADMAP = ["POS integrations", "Multiple locations"];
 
 const PRICING_FAQS: FaqItem[] = [
   {
@@ -61,6 +62,14 @@ const PRICING_FAQS: FaqItem[] = [
     q: "Can I use my own POS?",
     a: "You can start with Uncharted's ordering today. POS integrations are on the roadmap — tell us what you use when you sign up.",
   },
+  {
+    q: "How can customers pay?",
+    a: PICKUP_PAYMENT_ANSWER,
+  },
+  {
+    q: "Can my team use Uncharted?",
+    a: TEAM_ROLES_ANSWER,
+  },
 ];
 
 export default function PricingPage() {
@@ -68,71 +77,51 @@ export default function PricingPage() {
     <div className="flex flex-col">
       <PageHeader
         eyebrow="Pricing"
-        title={
-          <>
-            Free while we <span className="bg-main px-2 text-main-foreground">build</span>
-          </>
-        }
+        title="Free while we build"
         body="Every shop gets the full platform. We'll announce pricing before anything changes, and early shops keep their terms."
       />
 
-      <section className="mx-auto mt-16 grid w-full max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-[3fr_2fr]">
+      <section className="mx-auto mt-16 grid w-full gap-6 lg:grid-cols-[3fr_2fr]">
         <Reveal className="h-full">
-          <div className="flex h-full flex-col overflow-hidden rounded-base border-2 border-border bg-secondary-background shadow-[8px_8px_0_0_var(--border)]">
-            <div className="flex items-center justify-between border-b-2 border-border bg-main px-6 py-3 text-main-foreground">
-              <span className="font-mono text-xs font-bold tracking-wide uppercase">
+          <Card className="h-full">
+            <CardHeader>
+              <div className="uc-between">
+              <span className="uc-eyebrow">
                 Early access
               </span>
-              <Badge variant="neutral" className="font-mono font-bold">
+              <Badge variant="neutral">
                 Every feature
               </Badge>
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-10">
-              <p className="flex items-baseline gap-2">
-                <span className="font-display text-7xl font-extrabold tracking-tight sm:text-8xl">
-                  $0
-                </span>
-                <span className="font-mono text-sm font-bold text-muted-foreground">
-                  / month
-                </span>
-              </p>
+              </div>
+            </CardHeader>
+            <CardContent className="flex flex-1 flex-col items-start gap-4">
+              <h2><Price cents={0} /> <span className="uc-help">/ month</span></h2>
               <p className="mt-2 font-medium text-muted-foreground">
                 While we&apos;re building. No tiers, no feature gates.
               </p>
-              <ul className="mt-8 flex flex-col gap-3">
+              <ul className="grid list-disc gap-3 pl-5">
                 {INCLUDED.map((item) => (
-                  <li key={item} className="flex items-start gap-3 font-medium">
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-base border-2 border-border bg-blue">
-                      <Check className="size-3" strokeWidth={4} />
-                    </span>
-                    {item}
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-              <Button
-                render={<a href={`${mapOrigin}/signup`} />}
-                size="lg"
-                className="mt-10 w-full text-base sm:w-fit"
-              >
-                Sign up
-              </Button>
-            </div>
-          </div>
+              <a href={`${mapOrigin}/signup`} className={buttonVariants({ size: "lg", className: "mt-6" })}>Sign up</a>
+            </CardContent>
+          </Card>
         </Reveal>
 
         <div className="flex flex-col gap-6">
           <Reveal delay={100}>
-            <Card className="bg-blue">
+            <Card>
               <CardHeader>
-                <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+                <h3>
                   The early shop promise
-                </CardTitle>
+                </h3>
               </CardHeader>
               <CardContent>
                 <ul className="flex flex-col gap-5">
                   {PROMISES.map((p) => (
                     <li key={p.title}>
-                      <p className="font-display text-lg font-extrabold">{p.title}</p>
+                      <strong>{p.title}</strong>
                       <p className="mt-0.5 text-sm font-medium">{p.body}</p>
                     </li>
                   ))}
@@ -141,15 +130,15 @@ export default function PricingPage() {
             </Card>
           </Reveal>
           <Reveal delay={200}>
-            <Card className="bg-sand-deep">
+            <Card>
               <CardHeader>
-                <CardTitle className="font-mono text-[11px] font-bold tracking-wide uppercase">
+                <h3>
                   On the roadmap
-                </CardTitle>
+                </h3>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
                 {ROADMAP.map((r) => (
-                  <Badge key={r} variant="neutral" className="font-mono font-bold">
+                  <Badge key={r} variant="neutral">
                     {r}
                   </Badge>
                 ))}
