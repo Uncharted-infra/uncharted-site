@@ -11,6 +11,7 @@ const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 
 export function LeadSignupSection() {
   const formRef = useRef<HTMLFormElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
@@ -19,7 +20,10 @@ export function LeadSignupSection() {
   const [outcome, setOutcome] = useState<LeadPreviewOutcome>("success");
 
   useEffect(() => {
-    if (success) successRef.current?.focus();
+    if (success) {
+      successRef.current?.focus({ preventScroll: true });
+      cardRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }, [success]);
 
   function fillSample() {
@@ -73,7 +77,7 @@ export function LeadSignupSection() {
           <p className="uc-help">Ready to explore instead? <a className="underline underline-offset-4" href={`${mapOrigin}/dashboard`}>See the demo</a>.</p>
         </div>
 
-        <Card>
+        <Card ref={cardRef} className="scroll-mt-24">
           <CardContent className="grid gap-6">
             <div className="flex flex-wrap items-center justify-between gap-3"><Mail size={24} aria-hidden="true" /><StatusBadge>Sample preview</StatusBadge></div>
             {success ? (
