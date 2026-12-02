@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/site/footer";
-import { Nav } from "@/components/site/nav";
+import { SiteChrome } from "@/components/site/site-chrome";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -18,9 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn(fontVariables, "font-sans")}>
       <body className="flex min-h-screen flex-col antialiased">
-        <Nav />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

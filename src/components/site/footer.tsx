@@ -1,51 +1,33 @@
-import Link from "next/link";
+import { NavigationItem, Separator } from "@/components/shared-kit/controls";
 
 const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 
 export function Footer() {
   return (
-    <footer className="border-t-4 border-border bg-secondary-background">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-12 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 sm:flex-row">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-block size-4 border-2 border-border bg-main" />
-              <span className="font-display text-xl font-extrabold">
-                Uncharted
-              </span>
-            </div>
-            <p className="mt-2 max-w-xs text-sm font-medium text-muted-foreground">
-              The platform for independent sweet shops.
-            </p>
+    <footer>
+      <Separator />
+      <div className="mx-auto grid max-w-[88rem] gap-8 px-4 py-12 min-[375px]:px-5 xl:px-16">
+        <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid content-start gap-2">
+            <span className="uc-wordmark">Uncharted</span>
+            <p>The platform for independent sweet shops.</p>
           </div>
-          <div className="flex gap-16 text-sm">
-            <div className="flex flex-col gap-2">
-              <span className="font-bold text-muted-foreground">For owners</span>
-              <a href={`${mapOrigin}/signup`} className="font-bold hover:text-main">
-                Sign up
-              </a>
-              <a href={`${mapOrigin}/dashboard`} className="font-bold hover:text-main">
-                See the demo
-              </a>
-              <a href={`${mapOrigin}/login`} className="font-bold hover:text-main">
-                Sign in
-              </a>
-            </div>
-            <div className="flex flex-col gap-2">
-              <span className="font-bold text-muted-foreground">Product</span>
-              <Link href="/platform" className="font-bold hover:text-main">
-                Platform
-              </Link>
-              <Link href="/pricing" className="font-bold hover:text-main">
-                Pricing
-              </Link>
-              <Link href="/#faq" className="font-bold hover:text-main">
-                FAQ
-              </Link>
-            </div>
-          </div>
+          <nav aria-label="For owners">
+            <p className="uc-eyebrow">For owners</p>
+            <NavigationItem href={`${mapOrigin}/signup`}>Sign up</NavigationItem>
+            <NavigationItem href={`${mapOrigin}/dashboard`}>See the demo</NavigationItem>
+            <NavigationItem href={`${mapOrigin}/login`}>Log in</NavigationItem>
+          </nav>
+          <nav aria-label="Product">
+            <p className="uc-eyebrow">Product</p>
+            <NavigationItem href="/product">Product</NavigationItem>
+            <NavigationItem href="/use-cases">Use cases</NavigationItem>
+            <NavigationItem href="/pricing">Pricing</NavigationItem>
+            <NavigationItem href="/#faq">FAQ</NavigationItem>
+          </nav>
         </div>
-        <div className="flex items-center justify-between border-t-2 border-border pt-6 font-mono text-xs font-bold uppercase">
+        <Separator />
+        <div className="uc-between uc-mono">
           <span>© Uncharted</span>
           <span>For sweet shops everywhere</span>
         </div>

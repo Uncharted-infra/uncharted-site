@@ -3,11 +3,12 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@/components/shared-kit/controls";
 import { Reveal } from "@/components/site/reveal";
 import { AskUncharted } from "./ask-uncharted";
+import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER, type FaqItem } from "./knowledge";
 
-export type FaqItem = { q: string; a: string };
+export type { FaqItem } from "./knowledge";
 
 const FAQS: FaqItem[] = [
   {
@@ -34,6 +35,14 @@ const FAQS: FaqItem[] = [
     q: "Can I use my own POS?",
     a: "You can start with Uncharted's ordering today. POS integrations are on the roadmap — tell us what you use when you sign up.",
   },
+  {
+    q: "How can customers pay?",
+    a: PICKUP_PAYMENT_ANSWER,
+  },
+  {
+    q: "Can my team use Uncharted?",
+    a: TEAM_ROLES_ANSWER,
+  },
 ];
 
 export function Faq({
@@ -44,30 +53,30 @@ export function Faq({
   title?: string;
 }) {
   return (
-    <section id="faq" className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+    <section id="faq" className="mx-auto w-full scroll-mt-24 py-16 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+          <h2>
             {title}
           </h2>
           <p className="mt-3 max-w-xs font-medium text-muted-foreground text-pretty">
-            The short ones are here. For anything else, ask below.
+            Browse common questions or search for a product answer.
           </p>
         </Reveal>
         <Reveal delay={100} className="-mt-4">
           <Accordion className="flex flex-col gap-4">
             {items.map((f) => (
               <AccordionItem key={f.q} value={f.q}>
-                <AccordionTrigger className="px-4 text-base font-bold">
+                <AccordionTrigger>
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent className="font-medium text-muted-foreground">
+                <AccordionContent>
                   {f.a}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-          <AskUncharted />
+          <AskUncharted presets={items} />
         </Reveal>
       </div>
     </section>

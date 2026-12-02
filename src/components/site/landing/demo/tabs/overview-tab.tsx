@@ -7,7 +7,7 @@ import {
 
 export function OverviewTab() {
   return (
-    <div className="flex flex-col gap-4 px-5 py-5">
+    <div className="grid gap-4 p-2">
       <StatCards />
       <RevenueChartCard />
       <div className="grid gap-4 sm:grid-cols-2">
