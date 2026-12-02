@@ -8,6 +8,7 @@ import { CompactCta } from "./compact-cta";
 import { DemoProvider, useDemo } from "./demo/demo-context";
 import { Faq } from "./faq";
 import { Hero } from "./hero";
+import { LeadSignupSection } from "./lead-signup-section";
 import { Tagline } from "./tagline";
 import { UseCasesTeaser } from "./use-cases-teaser";
 
@@ -56,6 +57,7 @@ export function LandingPage({
         <Benefits />
         <UseCasesTeaser />
         <Faq />
+        <LeadSignupSection />
         <div className="h-16 sm:h-24" />
         <CompactCta />
       </div>
