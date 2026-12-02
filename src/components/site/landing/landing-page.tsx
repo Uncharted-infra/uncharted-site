@@ -11,6 +11,8 @@ import { Hero } from "./hero";
 import { LeadSignupSection } from "./lead-signup-section";
 import { Tagline } from "./tagline";
 import { UseCasesTeaser } from "./use-cases-teaser";
+import { AgentPreview } from "./agent-preview";
+import { DemoShell } from "./demo/demo-shell";
 
 function DoorOnHome({
   door,
@@ -52,10 +54,12 @@ export function LandingPage({
     <DemoProvider flavors={flavors}>
       <div className="flex flex-col">
         <Hero />
-        {door ? <DoorOnHome door={door} /> : null}
+        <AgentPreview />
         <Tagline />
         <Benefits />
         <UseCasesTeaser />
+        {door ? <DoorOnHome door={door} /> : null}
+        <section id="demo" aria-label="Pickup order demo" className="scroll-mt-24 py-8"><DemoShell /></section>
         <Faq />
         <LeadSignupSection />
         <div className="h-16 sm:h-24" />

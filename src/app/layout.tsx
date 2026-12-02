@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: { default: "Uncharted", template: "%s · Uncharted" },
-  description: "The platform for independent sweet shops — orders, inventory, and flavor insights.",
+  description: "For independent scoop shops and Instagram bakers. Share your menu, take pickup orders, and ask Uncharted what to make next.",
 };
 
 export default function RootLayout({

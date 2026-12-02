@@ -1,29 +1,15 @@
-import {
-  ChartColumn,
-  FlaskConical,
-  Package,
-  ReceiptText,
-  Store,
-  type LucideIcon,
-} from "lucide-react";
+import { ClipboardList, MessageSquare, ReceiptText, Store, type LucideIcon } from "lucide-react";
 import { StatusBadge } from "@/components/shared-kit/controls";
 
-export type ModuleId = "overview" | "orders" | "inventory" | "flavor-lab" | "storefront";
-
+export type ModuleId = "menu" | "orders" | "assistant" | "storefront";
 export const MODULES: Record<ModuleId, { name: string; icon: LucideIcon; href: string }> = {
-  overview: { name: "Overview", icon: ChartColumn, href: "/product#overview" },
+  menu: { name: "Menu", icon: ClipboardList, href: "/product#storefront" },
   orders: { name: "Orders", icon: ReceiptText, href: "/product#orders" },
-  inventory: { name: "Inventory", icon: Package, href: "/product#inventory" },
-  "flavor-lab": { name: "Flavor Lab", icon: FlaskConical, href: "/product#flavor-lab" },
-  storefront: { name: "Storefront", icon: Store, href: "/product#orders" },
+  assistant: { name: "Shop assistant", icon: MessageSquare, href: "/product#agent" },
+  storefront: { name: "Storefront", icon: Store, href: "/product#storefront" },
 };
 
 export function ModuleBadge({ id }: { id: ModuleId }) {
-  const m = MODULES[id];
-  return (
-    <StatusBadge>
-      <m.icon data-icon="inline-start" />
-      {m.name}
-    </StatusBadge>
-  );
+  const entry = MODULES[id];
+  return <StatusBadge><entry.icon aria-hidden="true" size={14} />{entry.name}</StatusBadge>;
 }
