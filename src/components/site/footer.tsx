@@ -1,6 +1,5 @@
 import { NavigationItem, Separator } from "@/components/shared-kit/controls";
-
-const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
+import { mapOrigin } from "@/lib/map-origin.mjs";
 
 export function Footer() {
   return (

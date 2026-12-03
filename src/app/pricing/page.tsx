@@ -6,13 +6,12 @@ import { Faq, type FaqItem } from "@/components/site/landing/faq";
 import { PICKUP_PAYMENT_ANSWER, TEAM_ROLES_ANSWER } from "@/components/site/landing/knowledge";
 import { Badge, Card, CardContent, CardHeader, Price } from "@/components/shared-kit/controls";
 import { buttonVariants } from "@/components/ui/button";
+import { mapOrigin } from "@/lib/map-origin.mjs";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description: "Uncharted is free while we're building. Early shops keep their terms.",
 };
-
-const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
 
 const INCLUDED = [
   "Storefront with your menu, hours, and pickup details",
