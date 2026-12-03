@@ -1,31 +1,43 @@
 import type { LeadPreviewValues } from "./data/lead-preview";
-import { mapOrigin } from "./map-origin.mjs";
 
 export type LeadResult =
   | { status: "success" }
-  | { status: "already" }
   | { status: "rate_limited"; retryAfterSeconds?: number }
   | { status: "error" };
 
 function retryAfterSeconds(header: string | null): number | undefined {
-  if (!header) return;
-  if (/^\d+$/.test(header)) {
-    const seconds = Number(header);
-    return Number.isSafeInteger(seconds) ? seconds : undefined;
-  }
-  const date = Date.parse(header);
-  return Number.isFinite(date) ? Math.max(0, Math.ceil((date - Date.now()) / 1000)) : undefined;
+  if (!header || !/^\d+$/.test(header)) return;
+  const seconds = Number(header);
+  return Number.isSafeInteger(seconds) ? seconds : undefined;
 }
 
 export async function submitLead(input: LeadPreviewValues): Promise<LeadResult> {
   try {
-    const response = await fetch(`${mapOrigin}/api/leads`, {
+    const origin = process.env.NEXT_PUBLIC_MAP_LEADS_ORIGIN;
+    if (!origin) return { status: "error" };
+    const url = new URL("/api/leads", origin);
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.hostname.replace(/\.$/, "") === "map.uncharted.sh") {
+      return { status: "error" };
+    }
+
+    const { name, email, shopName, segment, website, instagramHandle, city, contactUrl } = input;
+    const response = await fetch(url.href, {
       method: "POST",
+      redirect: "error",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input),
+      body: JSON.stringify({
+        name,
+        email: email.trim().toLowerCase(),
+        shopName,
+        segment,
+        website: website?.trim() || undefined,
+        instagramHandle: instagramHandle?.trim() || undefined,
+        city: city?.trim() || undefined,
+        turnstileToken: "",
+        contactUrl: contactUrl?.trim() || undefined,
+      }),
     });
-    if (response.ok) return { status: "success" };
-    if (response.status === 409) return { status: "already" };
+    if (response.status === 200 && (await response.json())?.ok === true) return { status: "success" };
     if (response.status === 429) {
       const seconds = retryAfterSeconds(response.headers.get("Retry-After"));
       return seconds === undefined ? { status: "rate_limited" } : { status: "rate_limited", retryAfterSeconds: seconds };

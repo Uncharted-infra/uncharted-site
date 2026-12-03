@@ -16,7 +16,7 @@ export function LeadSignupSection() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [leadResult, setLeadResult] = useState<LeadResult | null>(null);
-  const confirmed = leadResult?.status === "success" || leadResult?.status === "already";
+  const confirmed = leadResult?.status === "success";
 
   useEffect(() => {
     if (confirmed) {
@@ -57,11 +57,8 @@ export function LeadSignupSection() {
             {confirmed ? (
               <div ref={confirmationRef} tabIndex={-1} className="grid gap-4 outline-offset-4" role="status">
                 <Check size={40} aria-hidden="true" />
-                {leadResult.status === "success" ? (
-                  <><h3>Thanks for signing up.</h3><p>We’ll review your shop before you can sign in to your Shop log.</p></>
-                ) : (
-                  <><h3>Already signed up.</h3><p>This email is already signed up. There’s no need to submit it again.</p></>
-                )}
+                <h3>Thanks for signing up.</h3>
+                <p>We’ll review your shop before you can sign in to your Shop log.</p>
               </div>
             ) : (
               <>
@@ -82,11 +79,12 @@ export function LeadSignupSection() {
                       <Field label="Website (optional)" name="website" type="url" autoComplete="url" maxLength={300} error={errors.website} placeholder="https://example.com" />
                       <Field label="Instagram (optional)" name="instagramHandle" autoCapitalize="none" spellCheck={false} maxLength={31} error={errors.instagramHandle} placeholder="@yourshop" />
                     </div>
-                    <div hidden aria-hidden="true"><label htmlFor="lead-contact-url">Leave this empty</label><input id="lead-contact-url" name="contactUrl" tabIndex={-1} autoComplete="off" /></div>
+                    <Field label="City (optional)" name="city" autoComplete="address-level2" maxLength={100} error={errors.city} />
+                    <div className="sr-only" aria-hidden="true"><Field label="Leave this empty" name="contactUrl" tabIndex={-1} autoComplete="off" /></div>
                     {leadResult?.status === "error" && <Alert title="Couldn’t sign up" tone="attention" urgent>Your details are still here. Please try again.</Alert>}
                     {leadResult?.status === "rate_limited" && (
                       <Alert title="Too many attempts" tone="attention" urgent>
-                        {leadResult.retryAfterSeconds ? `Please wait ${leadResult.retryAfterSeconds} ${leadResult.retryAfterSeconds === 1 ? "second" : "seconds"} and try again.` : "Please wait a moment and try again."} Your details are still here.
+                        {leadResult.retryAfterSeconds !== undefined ? `Please wait ${leadResult.retryAfterSeconds} ${leadResult.retryAfterSeconds === 1 ? "second" : "seconds"} and try again.` : "Please wait a moment and try again."} Your details are still here.
                       </Alert>
                     )}
                     <div className="grid gap-2">

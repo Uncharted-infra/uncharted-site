@@ -10,19 +10,20 @@ export const leadSegments = [
 
 export const leadPreviewSchema = z.object({
   name: z.string().trim().min(1, "Enter your name.").max(100, "Keep your name under 100 characters."),
-  email: z.string().trim().max(254).email("Enter a valid email, such as owner@example.com."),
+  email: z.string().trim().max(254).email("Enter a valid email, such as owner@example.com.").toLowerCase(),
   shopName: z.string().trim().min(1, "Enter your shop or business name.").max(150, "Keep your shop name under 150 characters."),
   segment: z.enum(["ice_cream_shop", "instagram_seller", "bakery", "other"], { message: "Choose your business type." }),
   website: z.string().trim().max(300, "Keep your website under 300 characters.").refine(value => {
     if (!value) return true;
     try {
       const url = new URL(value);
-      return ["https:", "http:"].includes(url.protocol) && url.hostname.includes(".");
+      return url.protocol === "https:" || url.protocol === "http:";
     } catch {
       return false;
     }
   }, "Enter a full website address, such as https://example.com."),
   instagramHandle: z.string().trim().max(31, "Keep your Instagram handle under 31 characters.").refine(value => !value || /^@?[a-z\d._]{1,30}$/i.test(value), "Enter a handle such as @yourshop, not a link."),
+  city: z.string().trim().max(100, "Keep your city under 100 characters.").optional(),
   contactUrl: z.string().optional(),
 });
 

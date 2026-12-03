@@ -16,6 +16,13 @@ test("invalid contact details and missing required fields are rejected before su
   }
 });
 
+test("signup validation normalizes email and enforces the optional city limit", () => {
+  const lead = leadPreviewSchema.parse({ ...sampleLead, email: " ROBIN@EXAMPLE.COM ", city: " Sample City ", website: "http://localhost" });
+  assert.equal(lead.email, "robin@example.com");
+  assert.equal(lead.city, "Sample City");
+  assert.equal(leadPreviewSchema.safeParse({ ...sampleLead, city: "x".repeat(101) }).success, false);
+});
+
 test("sample success never distinguishes email membership or reveals honeypot detection", async () => {
   assert.deepEqual(await previewLeadSignup(sampleLead), { ok: true });
   assert.deepEqual(await previewLeadSignup(sampleLead), { ok: true });
