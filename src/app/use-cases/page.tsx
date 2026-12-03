@@ -11,14 +11,14 @@ import { Card, CardContent } from "@/components/shared-kit/controls";
 export const metadata: Metadata = {
   title: "Use cases",
   description:
-    "How bakeries, scoop shops, candy makers, patisseries, and cake studios run on Uncharted.",
+    "A day with Uncharted for independent scoop shops and Instagram bakers.",
 };
 
 const JOBS: { title: string; body: string; module: ModuleId }[] = [
   {
-    title: "Plan tomorrow's bake",
-    body: "Best sellers and sell-out times tell you how much of each thing to make.",
-    module: "overview",
+    title: "Plan your next batch",
+    body: "Ask what might sell next, with the inputs and limits beside the answer.",
+    module: "assistant",
   },
   {
     title: "Run the pickup rush",
@@ -26,24 +26,24 @@ const JOBS: { title: string; body: string; module: ModuleId }[] = [
     module: "orders",
   },
   {
-    title: "Reorder before you run out",
-    body: "Ingredients count down with each sale. You get told what to order, and when.",
-    module: "inventory",
+    title: "Bring your menu online",
+    body: "Import your items and add the pickup details customers need.",
+    module: "menu",
   },
   {
-    title: "Pick the next flavor",
-    body: "See what's climbing across every shop on Uncharted, then make it first.",
-    module: "flavor-lab",
+    title: "Choose your next drop",
+    body: "Start from your own menu and recent orders, not a network-wide trend claim.",
+    module: "assistant",
   },
   {
     title: "Take orders without a website",
-    body: "Your menu, hours, and pickup details on a storefront in about ten minutes.",
+    body: "One link for your menu, hours, and pickup details. Share it in your bio.",
     module: "storefront",
   },
   {
-    title: "Know your busiest hours",
-    body: "Revenue by day and hour, so staffing and batches follow real demand.",
-    module: "overview",
+    title: "Keep your team together",
+    body: "Owner, manager, and staff roles keep daily shop work with the right people.",
+    module: "orders",
   },
 ];
 

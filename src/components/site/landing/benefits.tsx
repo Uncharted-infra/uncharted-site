@@ -1,125 +1,25 @@
-"use client";
-
-import {
-  BellRing,
-  ChartColumn,
-  FlaskConical,
-  Package,
-  ReceiptText,
-  Repeat,
-  Sparkles,
-  TrendingUp,
-  Users,
-} from "lucide-react";
 import Link from "next/link";
-import type { MouseEvent } from "react";
+import { ArrowRight, BellRing, ClipboardList, Link as LinkIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { FeatureRow, type FeatureChip } from "@/components/site/feature-row";
-import { useDemo, type DemoTab } from "./demo/demo-context";
-import {
-  InventoryTable,
-  RevenueChartCard,
-  StatCards,
-  SuggestionCard,
-  TrendingFlavorsCard,
-} from "./demo/cards";
-import { inventory } from "./demo/mock-data";
-import type { FlavorTrend } from "@/lib/data";
+import { Reveal } from "@/components/site/reveal";
 
-const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
-
-const SECTIONS: {
-  id: string;
-  chips: FeatureChip[];
-  title: string;
-  body: string;
-  cta: string;
-  tab: DemoTab;
-  figure: (flavors: FlavorTrend[]) => React.ReactNode;
-}[] = [
-  {
-    id: "numbers",
-    chips: [
-      { icon: ChartColumn, label: "Revenue" },
-      { icon: ReceiptText, label: "Orders" },
-      { icon: TrendingUp, label: "Best sellers" },
-    ],
-    title: "Know where your money comes from",
-    body: "Revenue by day, item, and hour. See what sells, when it sells, and what to bake more of.",
-    cta: "Explore the dashboard",
-    tab: "overview",
-    figure: () => (
-      <div className="flex flex-col gap-4">
-        <StatCards compact />
-        <RevenueChartCard />
-      </div>
-    ),
-  },
-  {
-    id: "stock",
-    chips: [
-      { icon: Package, label: "Inventory" },
-      { icon: Repeat, label: "Reorders" },
-      { icon: BellRing, label: "Alerts" },
-    ],
-    title: "Never run out mid-rush",
-    body: "Inventory tracks every sale and tells you what to order before it's gone.",
-    cta: "Explore inventory",
-    tab: "inventory",
-    figure: () => (
-      <div className="flex flex-col gap-4">
-        <SuggestionCard />
-        <InventoryTable rows={inventory.slice(0, 4)} />
-      </div>
-    ),
-  },
-  {
-    id: "flavors",
-    chips: [
-      { icon: FlaskConical, label: "Flavor trends" },
-      { icon: Users, label: "Network" },
-      { icon: Sparkles, label: "Experiments" },
-    ],
-    title: "Invent the next hit",
-    body: "See which flavors are climbing across every shop on Uncharted, then make yours first.",
-    cta: "Explore Flavor Lab",
-    tab: "flavors",
-    figure: (flavors) => <TrendingFlavorsCard flavors={flavors} />,
-  },
+const steps = [
+  { number: "01", icon: ClipboardList, title: "Bring your menu", body: "Import your items, add your pickup details, and make a place for your shop online." },
+  { number: "02", icon: LinkIcon, title: "Share your link", body: "Put your storefront in your bio or send it to a regular. Take pickup orders without another DM thread." },
+  { number: "03", icon: BellRing, title: "Stay on top of the rush", body: "See incoming orders and pickup times. Pay at pickup is the default; Stripe-hosted online pay is an optional shop add-on." },
 ];
 
 export function Benefits() {
-  const { showInDemo, flavors } = useDemo();
-  const explore = (tab: DemoTab) => (event: MouseEvent) => {
-    if (showInDemo(tab)) event.preventDefault();
-  };
-  return (
-    <div className="mx-auto mt-12 w-full sm:mt-20">
-      {SECTIONS.map((s) => (
-        <FeatureRow
-          key={s.id}
-          id={s.id}
-          chips={s.chips}
-          title={s.title}
-          body={s.body}
-          action={
-            <a
-              href={`${mapOrigin}/dashboard`}
-              onClick={explore(s.tab)}
-              className={buttonVariants({ size: "lg" })}
-            >
-              {s.cta}
-            </a>
-          }
-        >
-          {s.figure(flavors)}
-        </FeatureRow>
-      ))}
-      <div className="flex justify-start pb-2">
-        <Link href="/product" className={buttonVariants({ variant: "neutral", size: "lg" })}>
-          See the product
-        </Link>
-      </div>
+  return <section aria-labelledby="how-heading" className="py-16 sm:py-24">
+    <div className="flex flex-wrap items-end justify-between gap-6">
+      <div><p className="uc-eyebrow mb-4">From your kitchen to their hands</p><h2 id="how-heading">Good things. Fewer steps.</h2></div>
+      <Link href="/product" className={buttonVariants({ variant: "neutral", size: "lg" })}>See the product <ArrowRight aria-hidden="true" size={18} /></Link>
     </div>
-  );
+    <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-12">
+      {steps.map(step => <li key={step.number} className="border-t-2 border-black pt-5"><Reveal>
+        <div className="uc-between"><span className="uc-eyebrow">{step.number}</span><step.icon aria-hidden="true" size={24} /></div>
+        <h3 className="mt-6">{step.title}</h3><p className="mt-3">{step.body}</p>
+      </Reveal></li>)}
+    </ol>
+  </section>;
 }

@@ -4,16 +4,10 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, StatusBadge, Tabs } from "@/components/shared-kit/controls";
 import { useDemo, type DemoTab } from "./demo-context";
 import { SHOP_NAME } from "./mock-data";
-import { FlavorsTab } from "./tabs/flavors-tab";
-import { InventoryTab } from "./tabs/inventory-tab";
 import { OrdersTab } from "./tabs/orders-tab";
-import { OverviewTab } from "./tabs/overview-tab";
 
 const TABS = [
-  { value: "overview", label: "Overview", Panel: OverviewTab },
   { value: "orders", label: "Orders", Panel: OrdersTab },
-  { value: "inventory", label: "Inventory", Panel: InventoryTab },
-  { value: "flavors", label: "Flavor Lab", Panel: FlavorsTab },
 ] satisfies { value: DemoTab; label: string; Panel: React.ComponentType }[];
 
 export function DemoShell() {
@@ -23,7 +17,7 @@ export function DemoShell() {
       <CardHeader>
         <div className="uc-between">
           <h2>{SHOP_NAME}</h2>
-          <StatusBadge tone="muted">Fictional dashboard</StatusBadge>
+          <StatusBadge tone="muted">Fictional pickup demo</StatusBadge>
         </div>
       </CardHeader>
       <CardContent className="grid min-w-0 gap-6">

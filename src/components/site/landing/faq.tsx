@@ -13,27 +13,27 @@ export type { FaqItem } from "./knowledge";
 const FAQS: FaqItem[] = [
   {
     q: "What is Uncharted?",
-    a: "A platform for independent sweet shops — bakeries, scoop shops, candy makers, patisseries. Your storefront, orders, inventory, and flavor insights in one dashboard.",
+    a: "A home for independent scoop shops and Instagram bakers: share your menu, take pickup orders, and ask a shop assistant what to make next. The examples on this site use fictional data.",
   },
   {
     q: "Do I need a website already?",
-    a: "No. Signing up gives you a storefront with your menu, hours, and pickup details in about ten minutes.",
+    a: "No. The pilot is designed around a shareable storefront with your menu, hours, and pickup details. You can put the link in your Instagram bio or send it directly to a customer.",
   },
   {
     q: "What does it cost?",
     a: "Free while we're building. We'll announce pricing before anything changes, and early shops keep their terms.",
   },
   {
-    q: "How does inventory work?",
-    a: "Every sale decrements the ingredients behind it. When something is running low, Uncharted tells you what to order and when.",
+    q: "Does the assistant make changes for me?",
+    a: "The examples here are read-only. They show a suggested next step and the sample inputs behind it; they do not change a menu, order stock, or send a message.",
   },
   {
-    q: "What are flavor trends?",
-    a: "Anonymous, aggregated demand across every shop on Uncharted. You see what's climbing before it's obvious, without seeing any other shop's numbers.",
+    q: "Where do the suggestions come from?",
+    a: "The preview uses a fictional shop’s menu and orders, not cross-shop trends. The assistant shows its basis and confidence. When history is thin, it offers a suggestion rather than inventing a unit forecast.",
   },
   {
     q: "Can I use my own POS?",
-    a: "You can start with Uncharted's ordering today. POS integrations are on the roadmap — tell us what you use when you sign up.",
+    a: "POS integrations are on the roadmap, not part of this pilot. Tell us what you use when you sign up.",
   },
   {
     q: "How can customers pay?",

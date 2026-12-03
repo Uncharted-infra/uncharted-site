@@ -1,50 +1,18 @@
-import { Cake, CakeSlice, Candy, Croissant, IceCreamCone } from "lucide-react";
 import Link from "next/link";
-import { Reveal } from "@/components/site/reveal";
-import { Card, CardContent } from "@/components/shared-kit/controls";
-import { buttonVariants } from "@/components/ui/button";
-
-const SHOPS = [
-  { label: "Bakeries", icon: Croissant },
-  { label: "Scoop shops", icon: IceCreamCone },
-  { label: "Candy makers", icon: Candy },
-  { label: "Patisseries", icon: CakeSlice },
-  { label: "Cake studios", icon: Cake },
-];
+import { sellerStories } from "@/lib/data/marketing";
+import { ScrollScene } from "./scroll-scene";
+import { ShopIllustration } from "./shop-illustration";
 
 export function UseCasesTeaser() {
-  return (
-    <section
-      aria-labelledby="use-cases-heading"
-      className="mx-auto w-full py-16 sm:py-24"
-    >
-      <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-        <div>
-          <h2 id="use-cases-heading">
-            Built for every kind of sweet shop
-          </h2>
-          <p className="mt-4 max-w-md font-medium text-muted-foreground text-pretty">
-            If it has sugar and a counter, it fits. See how shops like yours use it.
-          </p>
-        </div>
-        <Link href="/use-cases" className={buttonVariants({ variant: "neutral", size: "lg" })}>
-          See use cases
-        </Link>
-      </Reveal>
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
-        {SHOPS.map((s, i) => (
-          <Reveal key={s.label} delay={i * 60} className="h-full">
-            <Link href="/use-cases" className="block h-full">
-              <Card className="h-full">
-                <CardContent>
-                  <s.icon className="size-7" strokeWidth={2.25} />
-                  <h3 className="mt-4 underline">{s.label}</h3>
-                </CardContent>
-              </Card>
-            </Link>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
+  return <section aria-labelledby="use-cases-heading" className="pb-16 sm:pb-24">
+    <h2 id="use-cases-heading" className="sr-only">Two ways to make it yours</h2>
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      {sellerStories.map(story => <article key={story.id} className="grid content-start gap-4 border-t-2 border-black pt-6">
+        <p className="uc-eyebrow">{story.label}</p>
+        <ScrollScene><ShopIllustration scene={story.kind} className="mx-auto w-full max-w-lg" /></ScrollScene>
+        <h3>{story.title}</h3><p className="max-w-lg">{story.body}</p>
+        <Link href={`/use-cases#${story.id}`} className="min-h-11 content-center justify-self-start font-bold underline underline-offset-4">See a day in the life <span aria-hidden="true">↗</span></Link>
+      </article>)}
+    </div>
+  </section>;
 }
