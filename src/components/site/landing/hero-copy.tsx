@@ -4,8 +4,7 @@ import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { MotionBoundary } from "@/components/shared-kit/motion";
 import { buttonVariants } from "@/components/ui/button";
-
-const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
+import { mapOrigin } from "@/lib/map-origin.mjs";
 
 export function HeroCopy() {
   const reduced = useReducedMotion();

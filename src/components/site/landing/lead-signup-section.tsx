@@ -6,8 +6,7 @@ import { Alert, Button, Card, CardContent, Field, Select, StatusBadge } from "@/
 import { MotionSurface } from "@/components/shared-kit/motion-surface";
 import { buttonVariants } from "@/components/ui/button";
 import { leadPreviewSchema, leadSegments, previewLeadSignup, sampleLead, type LeadPreviewOutcome } from "@/lib/data/lead-preview";
-
-const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
+import { mapOrigin } from "@/lib/map-origin.mjs";
 
 export function LeadSignupSection() {
   const formRef = useRef<HTMLFormElement>(null);

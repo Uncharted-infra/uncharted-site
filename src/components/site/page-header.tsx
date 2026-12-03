@@ -1,7 +1,6 @@
 import { StatusBadge } from "@/components/shared-kit/controls";
 import { buttonVariants } from "@/components/ui/button";
-
-const mapOrigin = process.env.NEXT_PUBLIC_MAP_ORIGIN ?? "http://localhost:3001";
+import { mapOrigin } from "@/lib/map-origin.mjs";
 
 export function PageHeader({
   eyebrow,
