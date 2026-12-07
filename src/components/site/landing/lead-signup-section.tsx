@@ -1,22 +1,76 @@
 "use client";
 
+import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, LoaderCircle, Mail } from "lucide-react";
 import { Alert, Button, Card, CardContent, Field, Select, StatusBadge } from "@/components/shared-kit/controls";
 import { MotionSurface } from "@/components/shared-kit/motion-surface";
 import { leadPreviewSchema, leadSegments } from "@/lib/data/lead-preview";
-import { submitLead, type LeadResult } from "@/lib/leads";
+import { getTurnstileSiteKey, submitLead, type LeadResult } from "@/lib/leads";
 import { mapOrigin } from "@/lib/map-origin.mjs";
 
 const signupSteps = ["Sign up", "We approve your shop", "Sign in to your Shop log"];
 
+type TurnstileApi = {
+  render(container: HTMLElement, options: {
+    sitekey: string;
+    size: "compact" | "flexible";
+    callback: (token: string) => void;
+    "expired-callback": () => void;
+    "error-callback": () => void;
+    "timeout-callback": () => void;
+    "response-field": false;
+  }): string;
+  reset(widgetId: string): void;
+  remove(widgetId: string): void;
+};
+
+function getTurnstile() {
+  return (window as Window & { turnstile?: TurnstileApi }).turnstile;
+}
+
 export function LeadSignupSection() {
   const cardRef = useRef<HTMLDivElement>(null);
   const confirmationRef = useRef<HTMLDivElement>(null);
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  const turnstileWidget = useRef<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [leadResult, setLeadResult] = useState<LeadResult | null>(null);
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
   const confirmed = leadResult?.status === "success";
+  const siteKey = getTurnstileSiteKey();
+  const awaitingTurnstile = Boolean(siteKey && !turnstileToken);
+
+  useEffect(() => {
+    const container = turnstileContainer.current;
+    if (!siteKey || !turnstileReady || confirmed || !container) return;
+    const turnstile = getTurnstile();
+    if (!turnstile) return;
+
+    const widgetId = turnstile.render(container, {
+      sitekey: siteKey,
+      size: container.clientWidth < 300 ? "compact" : "flexible",
+      "response-field": false,
+      callback: token => {
+        setTurnstileToken(token);
+        setTurnstileFailed(false);
+      },
+      "expired-callback": () => setTurnstileToken(""),
+      "timeout-callback": () => setTurnstileToken(""),
+      "error-callback": () => {
+        setTurnstileToken("");
+        setTurnstileFailed(true);
+      },
+    });
+    turnstileWidget.current = widgetId;
+    return () => {
+      turnstile.remove(widgetId);
+      turnstileWidget.current = null;
+    };
+  }, [confirmed, siteKey, turnstileReady]);
 
   useEffect(() => {
     if (confirmed) {
@@ -27,7 +81,7 @@ export function LeadSignupSection() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (pending || awaitingTurnstile) return;
     const form = event.currentTarget;
     const result = leadPreviewSchema.safeParse(Object.fromEntries(new FormData(form)));
     setLeadResult(null);
@@ -38,7 +92,9 @@ export function LeadSignupSection() {
     }
     setErrors({});
     setPending(true);
-    setLeadResult(await submitLead(result.data));
+    setLeadResult(await submitLead(result.data, turnstileToken));
+    setTurnstileToken("");
+    if (turnstileWidget.current !== null) getTurnstile()?.reset(turnstileWidget.current);
     setPending(false);
   }
 
@@ -81,6 +137,22 @@ export function LeadSignupSection() {
                     </div>
                     <Field label="City (optional)" name="city" autoComplete="address-level2" maxLength={100} error={errors.city} />
                     <div className="sr-only" aria-hidden="true"><Field label="Leave this empty" name="contactUrl" tabIndex={-1} autoComplete="off" /></div>
+                    {siteKey && (
+                      <div className="grid gap-2">
+                        <Script
+                          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+                          strategy="afterInteractive"
+                          onReady={() => {
+                            if (getTurnstile()) setTurnstileReady(true);
+                            else setTurnstileFailed(true);
+                          }}
+                          onError={() => setTurnstileFailed(true)}
+                        />
+                        <div ref={turnstileContainer} />
+                        {turnstileFailed && <p className="uc-error" role="status">The security check couldn’t load. Refresh the page to try again.</p>}
+                        {!turnstileFailed && awaitingTurnstile && <p className="uc-help">Complete the security check to sign up.</p>}
+                      </div>
+                    )}
                     {leadResult?.status === "error" && <Alert title="Couldn’t sign up" tone="attention" urgent>Your details are still here. Please try again.</Alert>}
                     {leadResult?.status === "rate_limited" && (
                       <Alert title="Too many attempts" tone="attention" urgent>
@@ -88,7 +160,7 @@ export function LeadSignupSection() {
                       </Alert>
                     )}
                     <div className="grid gap-2">
-                      <Button type="submit" className="w-full" disabled={pending}>{pending ? <><LoaderCircle className="uc-spin" aria-hidden="true" />Signing up…</> : <>Sign up<ArrowRight aria-hidden="true" /></>}</Button>
+                      <Button type="submit" className="w-full" disabled={pending || awaitingTurnstile}>{pending ? <><LoaderCircle className="uc-spin" aria-hidden="true" />Signing up…</> : <>Sign up<ArrowRight aria-hidden="true" /></>}</Button>
                       <p className="uc-help text-center">Free, no card</p>
                     </div>
                   </fieldset>

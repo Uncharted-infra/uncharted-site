@@ -5,14 +5,20 @@ export type LeadResult =
   | { status: "rate_limited"; retryAfterSeconds?: number }
   | { status: "error" };
 
+export function getTurnstileSiteKey() {
+  return process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+}
+
 function retryAfterSeconds(header: string | null): number | undefined {
   if (!header || !/^\d+$/.test(header)) return;
   const seconds = Number(header);
   return Number.isSafeInteger(seconds) ? seconds : undefined;
 }
 
-export async function submitLead(input: LeadPreviewValues): Promise<LeadResult> {
+export async function submitLead(input: LeadPreviewValues, turnstileToken = ""): Promise<LeadResult> {
   try {
+    const requiresTurnstile = Boolean(getTurnstileSiteKey());
+    if (requiresTurnstile && !turnstileToken) return { status: "error" };
     const origin = process.env.NEXT_PUBLIC_MAP_LEADS_ORIGIN;
     if (!origin) return { status: "error" };
     const url = new URL("/api/leads", origin);
@@ -33,7 +39,7 @@ export async function submitLead(input: LeadPreviewValues): Promise<LeadResult> 
         website: website?.trim() || undefined,
         instagramHandle: instagramHandle?.trim() || undefined,
         city: city?.trim() || undefined,
-        turnstileToken: "",
+        turnstileToken: requiresTurnstile ? turnstileToken : "",
         contactUrl: contactUrl?.trim() || undefined,
       }),
     });

@@ -1,9 +1,18 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { beforeEach, test } from "node:test";
 import { sampleLead } from "../src/lib/data/lead-preview.ts";
 import { submitLead } from "../src/lib/leads.ts";
 
 const stagingOrigin = "https://map-staging.example.com";
+
+beforeEach(t => {
+  const { NEXT_PUBLIC_TURNSTILE_SITE_KEY: previous } = process.env;
+  t.after(() => {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+    else process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = previous;
+  });
+  delete process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+});
 
 function setLeadsOrigin(t, origin = stagingOrigin) {
   const { NEXT_PUBLIC_MAP_LEADS_ORIGIN: previous } = process.env;
@@ -26,8 +35,20 @@ test("lead submission posts the normalized Growth payload as JSON to Map staging
   assert.equal(new Headers(request.headers).get("Content-Type"), "application/json");
   assert.deepEqual(JSON.parse(request.body), { name, email: "robin@example.com", shopName, segment, website, instagramHandle, city: "Sample City", turnstileToken: "", contactUrl: "filled" });
 
-  assert.deepEqual(await submitLead({ ...sampleLead, website: "", instagramHandle: " ", city: "" }), { status: "success" });
+  assert.deepEqual(await submitLead({ ...sampleLead, website: "", instagramHandle: " ", city: "" }, "unused-token"), { status: "success" });
   assert.deepEqual(JSON.parse(fetch.mock.calls[1].arguments[1].body), { name, email: sampleLead.email, shopName, segment, turnstileToken: "" });
+});
+
+test("with Turnstile configured, submissions require and forward a widget token", async t => {
+  setLeadsOrigin(t);
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "test-site-key";
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json({ ok: true }));
+
+  assert.deepEqual(await submitLead(sampleLead), { status: "error" });
+  assert.equal(fetch.mock.callCount(), 0);
+
+  assert.deepEqual(await submitLead(sampleLead, "widget-token"), { status: "success" });
+  assert.equal(JSON.parse(fetch.mock.calls[0].arguments[1].body).turnstileToken, "widget-token");
 });
 
 test("lead submission maps the Growth response contract to the signup states", async t => {
